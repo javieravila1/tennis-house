@@ -149,14 +149,14 @@ export function ProductModal({
 
   return (
     <div
-      className="animate-fade-in fixed inset-0 z-50 flex items-end justify-center bg-ink/45 p-0 backdrop-blur-[2px] sm:items-center sm:p-6"
+      className="animate-fade-in fixed inset-0 z-50 flex items-end justify-center bg-arena/75 p-0 backdrop-blur-xs sm:items-center sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="product-modal-title"
       onClick={onClose}
     >
       <div
-        className="animate-sheet-responsive relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-t-3xl border border-border bg-surface shadow-2xl sm:max-h-[88vh] sm:rounded-3xl md:grid md:grid-cols-12"
+        className="animate-sheet-responsive relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-t-2xl border-2 border-arena bg-surface shadow-2xl sm:max-h-[88vh] sm:rounded-2xl md:grid md:grid-cols-12"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Floating Controls */}
@@ -164,7 +164,7 @@ export function ProductModal({
           <button
             type="button"
             onClick={() => onShareProduct(product)}
-            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-border bg-surface/90 text-muted backdrop-blur-xs transition-colors hover:bg-surface hover:text-ink"
+            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border-2 border-ink/15 bg-white/95 text-ink transition-colors hover:border-ink"
             aria-label="Copiar enlace del producto"
             title="Compartir producto"
           >
@@ -173,30 +173,28 @@ export function ProductModal({
           <button
             type="button"
             onClick={() => onToggleFavorite(product.id)}
-            className={`flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border bg-surface/90 backdrop-blur-xs transition-colors hover:bg-surface ${
+            className={`flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border-2 bg-white/95 transition-colors ${
               isFavorite
-                ? "border-clay/25 text-clay"
-                : "border-border text-muted hover:text-ink"
+                ? "border-clay bg-clay text-white"
+                : "border-ink/15 text-ink hover:border-ink"
             }`}
-            aria-label={
-              isFavorite ? "Quitar de favoritos" : "Guardar en favoritos"
-            }
+            aria-label={isFavorite ? "Quitar de guardados" : "Guardar"}
           >
             <Heart className={`h-4 w-4 ${isFavorite ? "fill-current" : ""}`} />
           </button>
           <button
             type="button"
             onClick={onClose}
-            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-border bg-surface/90 text-ink backdrop-blur-xs transition-colors hover:bg-stone"
-            aria-label="Cerrar detalle de producto"
+            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border-2 border-arena bg-arena text-volt transition-colors hover:bg-court"
+            aria-label="Cerrar ficha"
           >
-            <X className="h-4 w-4" />
+            <X className="h-4 w-4 stroke-[2.5]" />
           </button>
         </div>
 
-        {/* Image Column */}
+        {/* Image Stage Column */}
         <div
-          className={`relative max-h-[38vh] shrink-0 overflow-hidden md:col-span-6 md:max-h-none ${
+          className={`relative max-h-[39vh] shrink-0 overflow-hidden border-b-2 border-ink/10 md:col-span-6 md:max-h-none md:border-b-0 md:border-r-2 ${
             isContain ? "bg-white" : "bg-studio"
           }`}
         >
@@ -208,10 +206,11 @@ export function ProductModal({
             }`}
           />
           {product.badge && (
-            <span className="absolute left-4 top-4 rounded-full border border-border bg-surface/95 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-ink backdrop-blur-xs">
+            <span className="absolute left-3.5 top-3.5 rounded bg-arena px-2.5 py-1 font-mono text-[10px] font-extrabold uppercase tracking-wider text-volt">
               {product.badge}
             </span>
           )}
+
           {galleryImages.length > 1 && (
             <div className="no-scrollbar absolute bottom-3 left-0 right-0 flex items-center justify-start gap-2 overflow-x-auto px-3 sm:justify-center">
               {galleryImages.map((imgItem) => {
@@ -232,10 +231,10 @@ export function ProductModal({
                     title={imgItem.label}
                     aria-label={imgItem.label}
                     aria-pressed={isActive}
-                    className={`h-11 w-11 shrink-0 cursor-pointer overflow-hidden rounded-xl border bg-white transition-all sm:h-12 sm:w-12 ${
+                    className={`h-11 w-11 shrink-0 cursor-pointer overflow-hidden rounded-lg border-2 bg-white transition-all sm:h-12 sm:w-12 ${
                       isActive
-                        ? "border-court ring-2 ring-court/30"
-                        : "border-border/80 opacity-80 hover:opacity-100"
+                        ? "border-arena ring-2 ring-volt"
+                        : "border-ink/20 opacity-80 hover:opacity-100"
                     }`}
                   >
                     <img
@@ -254,21 +253,29 @@ export function ProductModal({
           )}
         </div>
 
-        {/* Info Column */}
+        {/* Technical Specs & Variant Picker Column */}
         <div className="flex flex-1 flex-col overflow-y-auto md:col-span-6">
           <div className="flex-1 space-y-5 p-5 sm:p-6">
             <div>
-              <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-court">
-                {getCategoryLabel(product.category)}
-              </span>
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-[11px] font-extrabold uppercase tracking-[0.16em] text-court">
+                  // {getCategoryLabel(product.category)}
+                </span>
+                <span className="inline-flex items-center gap-1 rounded bg-court-soft px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-court">
+                  <Check className="h-3 w-3 stroke-[2.5]" />
+                  En Cancha
+                </span>
+              </div>
+
               <h2
                 id="product-modal-title"
-                className="mt-1 font-serif text-3xl font-semibold leading-tight text-ink"
+                className="mt-1.5 font-display text-3xl font-black uppercase leading-none tracking-wide text-ink sm:text-4xl"
               >
                 {product.name}
               </h2>
-              <div className="mt-2.5 flex items-baseline gap-2.5">
-                <span className="font-mono text-xl font-semibold text-ink tabular-nums">
+
+              <div className="mt-3 flex items-baseline gap-2.5">
+                <span className="rounded-md bg-arena px-3 py-1 font-mono text-xl font-extrabold text-volt tabular-nums">
                   {formatPrice(unitPrice)}
                 </span>
                 {product.compareAtPrice && (
@@ -276,10 +283,6 @@ export function ProductModal({
                     {formatPrice(product.compareAtPrice)}
                   </span>
                 )}
-                <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-court-soft px-2.5 py-0.5 text-[11px] font-medium text-court">
-                  <Check className="h-3 w-3" />
-                  Disponible
-                </span>
               </div>
             </div>
 
@@ -289,7 +292,7 @@ export function ProductModal({
 
             {/* Variant Pickers */}
             {product.optionGroups.length > 0 && (
-              <div className="space-y-4 border-t border-border pt-4">
+              <div className="space-y-4 border-t-2 border-ink/10 pt-4">
                 {product.optionGroups.map((group) => {
                   const selectedId = selectedOptions[group.id];
                   const selectedChoice = group.choices.find(
@@ -298,19 +301,19 @@ export function ProductModal({
 
                   return (
                     <div key={group.id}>
-                      <div className="mb-2 flex items-center justify-between text-xs">
-                        <span className="font-semibold text-ink">
+                      <div className="mb-2.5 flex items-center justify-between font-mono text-xs">
+                        <span className="font-extrabold uppercase tracking-wider text-ink">
                           {group.name}
                         </span>
                         {selectedChoice && (
-                          <span className="text-muted">
+                          <span className="font-bold text-court">
                             {selectedChoice.label}
                           </span>
                         )}
                       </div>
 
                       {group.type === "swatch" ? (
-                        <div className="flex flex-wrap items-center gap-2.5">
+                        <div className="flex flex-wrap items-center gap-2">
                           {group.choices.map((choice) => {
                             const active = selectedId === choice.id;
                             return (
@@ -335,14 +338,14 @@ export function ProductModal({
                                 title={choice.label}
                                 aria-label={choice.label}
                                 aria-pressed={active}
-                                className={`flex h-9 cursor-pointer items-center gap-2 rounded-full border pl-1.5 pr-3 text-xs font-medium transition-all ${
+                                className={`flex h-9 cursor-pointer items-center gap-2 rounded-lg border-2 pl-2 pr-3 text-xs font-bold transition-all ${
                                   active
-                                    ? "border-court bg-court-soft text-court ring-1 ring-court"
-                                    : "border-border bg-chalk text-ink hover:border-border-strong"
+                                    ? "border-arena bg-arena text-white shadow-[2px_2px_0px_#D4FF00]"
+                                    : "border-ink/15 bg-concrete text-ink hover:border-ink"
                                 }`}
                               >
                                 <span
-                                  className="h-5 w-5 rounded-full border border-black/15"
+                                  className="h-4 w-4 rounded-full border border-black/25"
                                   style={{
                                     backgroundColor: choice.hex ?? "#E5E2DC",
                                   }}
@@ -376,19 +379,15 @@ export function ProductModal({
                                   }
                                 }}
                                 aria-pressed={active}
-                                className={`cursor-pointer rounded-full border px-3.5 py-2 text-xs font-medium transition-all ${
+                                className={`cursor-pointer rounded-lg border-2 px-3 py-2 text-xs font-bold transition-all ${
                                   active
-                                    ? "border-court bg-court text-chalk"
-                                    : "border-border bg-chalk text-ink hover:border-border-strong hover:bg-stone"
+                                    ? "border-arena bg-arena text-volt"
+                                    : "border-ink/15 bg-concrete text-ink hover:border-ink"
                                 }`}
                               >
                                 <span>{choice.label}</span>
                                 {choice.priceDelta ? (
-                                  <span
-                                    className={`ml-1.5 font-mono text-[11px] tabular-nums ${
-                                      active ? "text-volt" : "text-muted"
-                                    }`}
-                                  >
+                                  <span className="ml-1.5 font-mono text-[11px] tabular-nums">
                                     +{formatPrice(choice.priceDelta)}
                                   </span>
                                 ) : null}
@@ -403,22 +402,22 @@ export function ProductModal({
               </div>
             )}
 
-            {/* Specifications */}
+            {/* Technical Specs Grid */}
             {product.specs.length > 0 && (
-              <div className="border-t border-border pt-4">
-                <h3 className="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-subtle">
-                  Especificaciones
+              <div className="border-t-2 border-ink/10 pt-4">
+                <h3 className="mb-2.5 font-mono text-[10px] font-extrabold uppercase tracking-[0.16em] text-subtle">
+                  Ficha Técnica
                 </h3>
-                <dl className="grid grid-cols-2 gap-x-4 gap-y-2.5">
+                <dl className="grid grid-cols-2 gap-2">
                   {product.specs.map((spec) => (
                     <div
                       key={spec.label}
-                      className="rounded-xl border border-border/80 bg-chalk px-3 py-2"
+                      className="rounded-lg border border-ink/10 bg-concrete/70 px-3 py-2"
                     >
-                      <dt className="text-[10px] font-medium uppercase tracking-[0.1em] text-subtle">
+                      <dt className="font-mono text-[9px] font-bold uppercase tracking-wider text-subtle">
                         {spec.label}
                       </dt>
-                      <dd className="mt-0.5 text-xs font-medium text-ink">
+                      <dd className="mt-0.5 text-xs font-bold text-ink">
                         {spec.value}
                       </dd>
                     </div>
@@ -429,18 +428,18 @@ export function ProductModal({
           </div>
 
           {/* Sticky Bottom Actions */}
-          <div className="pb-safe shrink-0 space-y-2.5 border-t border-border bg-surface p-4 sm:p-5">
-            <div className="flex items-center gap-3">
-              <div className="inline-flex h-12 items-center rounded-full border border-border bg-chalk">
+          <div className="pb-safe shrink-0 space-y-2 border-t-2 border-ink/10 bg-surface p-4 sm:p-5">
+            <div className="flex items-center gap-2.5">
+              <div className="inline-flex h-12 items-center rounded-lg border-2 border-ink/20 bg-concrete">
                 <button
                   type="button"
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                   className="flex h-full w-10 cursor-pointer items-center justify-center text-ink transition-colors hover:text-court"
                   aria-label="Disminuir cantidad"
                 >
-                  <Minus className="h-4 w-4" />
+                  <Minus className="h-4 w-4 stroke-[2.5]" />
                 </button>
-                <span className="min-w-7 text-center font-mono text-sm font-semibold tabular-nums">
+                <span className="min-w-7 text-center font-mono text-sm font-extrabold tabular-nums">
                   {quantity}
                 </span>
                 <button
@@ -449,17 +448,17 @@ export function ProductModal({
                   className="flex h-full w-10 cursor-pointer items-center justify-center text-ink transition-colors hover:text-court"
                   aria-label="Aumentar cantidad"
                 >
-                  <Plus className="h-4 w-4" />
+                  <Plus className="h-4 w-4 stroke-[2.5]" />
                 </button>
               </div>
 
               <button
                 type="button"
                 onClick={handleConfirmAdd}
-                className="flex h-12 flex-1 cursor-pointer items-center justify-center gap-2 rounded-full bg-court px-5 text-sm font-semibold text-chalk transition-colors hover:bg-court-hover"
+                className="flex h-12 flex-1 cursor-pointer items-center justify-center gap-2.5 rounded-lg bg-volt px-5 font-display text-lg font-black uppercase tracking-wider text-arena transition-all hover:bg-volt-hover"
               >
-                <span>Agregar al carrito</span>
-                <span className="font-mono text-xs text-volt tabular-nums">
+                <span>Sumar al bolso</span>
+                <span className="rounded bg-arena px-2 py-0.5 font-mono text-xs font-extrabold text-volt tabular-nums">
                   {formatPrice(totalPrice)}
                 </span>
               </button>
@@ -469,10 +468,10 @@ export function ProductModal({
               href={inquiryUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex h-10 w-full items-center justify-center gap-2 rounded-full border border-border bg-chalk text-xs font-medium text-ink transition-colors hover:border-court/40 hover:bg-court-soft hover:text-court"
+              className="flex h-10 w-full items-center justify-center gap-2 rounded-lg border-2 border-ink/15 bg-concrete font-mono text-xs font-bold uppercase tracking-wider text-ink transition-colors hover:border-arena hover:bg-arena hover:text-volt"
             >
               <MessageCircle className="h-3.5 w-3.5" />
-              <span>¿Tienes dudas? Consultar por WhatsApp</span>
+              <span>Preguntar directo por WhatsApp</span>
             </a>
           </div>
         </div>

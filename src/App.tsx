@@ -33,11 +33,6 @@ import {
 
 const DEFAULT_CUSTOMER: CheckoutForm = {
   customerName: "",
-  phone: "",
-  deliveryMethod: "domicilio",
-  address: "",
-  city: "",
-  paymentMethod: "Transferencia bancaria",
   notes: "",
 };
 
@@ -68,7 +63,7 @@ export function App() {
   const [activeProduct, setActiveProduct] = useState<Product | null>(null);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isInfoOpen, setIsInfoOpen] = useState(false);
-  const [infoTab, setInfoTab] = useState<InfoTab>("envios");
+  const [infoTab, setInfoTab] = useState<InfoTab>("grip");
 
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
@@ -104,7 +99,6 @@ export function App() {
     }
   }, []);
 
-  // Category counts for pill strip
   const categoryCounts = useMemo(() => {
     const counts = { todos: PRODUCTS.length } as Record<CategoryId, number>;
     for (const cat of CATEGORIES) {
@@ -115,7 +109,6 @@ export function App() {
     return counts;
   }, []);
 
-  // Filtered and sorted products
   const filteredProducts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
 
@@ -163,7 +156,6 @@ export function App() {
     return sorted;
   }, [selectedCategory, showFavoritesOnly, favorites, searchQuery, sortBy]);
 
-  // Cart totals & per-product counts
   const cartSummary = useMemo(() => {
     let count = 0;
     let subtotal = 0;
@@ -210,7 +202,7 @@ export function App() {
           { key, productId: product.id, quantity, selectedOptions },
         ];
       });
-      showToast(`${product.name} añadido al carrito`);
+      showToast(`${product.name} sumado al bolso`);
     },
     [setCart, showToast],
   );
@@ -257,10 +249,10 @@ export function App() {
       setFavorites((prev) => {
         const exists = prev.includes(productId);
         if (exists) {
-          showToast("Eliminado de guardados");
+          showToast("Quitado de guardados");
           return prev.filter((id) => id !== productId);
         }
-        showToast("Guardado en favoritos");
+        showToast("Guardado en tu lista");
         return [...prev, productId];
       });
     },
@@ -271,7 +263,7 @@ export function App() {
     (order: OrderRecord) => {
       setOrders((prev) => [order, ...prev].slice(0, 15));
       setCart([]);
-      showToast("Pedido generado para WhatsApp");
+      showToast("Pedido abierto en WhatsApp");
     },
     [setOrders, setCart, showToast],
   );
@@ -309,12 +301,12 @@ export function App() {
         });
         return;
       } catch {
-        // User cancelled or share failed; fall back to clipboard
+        // Fall back to clipboard
       }
     }
     try {
       await navigator.clipboard.writeText(shareUrl);
-      showToast("Enlace del catálogo copiado");
+      showToast("Enlace copiado");
     } catch {
       showToast("No se pudo copiar el enlace");
     }
@@ -337,7 +329,7 @@ export function App() {
       }
       try {
         await navigator.clipboard.writeText(shareUrl);
-        showToast("Enlace del producto copiado");
+        showToast("Enlace del artículo copiado");
       } catch {
         showToast("No se pudo copiar el enlace");
       }
@@ -351,7 +343,7 @@ export function App() {
 
   return (
     <div
-      className={`min-h-screen bg-chalk text-ink ${
+      className={`concrete-court-bg min-h-screen text-ink ${
         cartSummary.count > 0 ? "pb-24" : ""
       }`}
     >
@@ -371,6 +363,10 @@ export function App() {
 
       <main>
         <BioHero
+          cartCount={cartSummary.count}
+          cartSubtotal={cartSummary.subtotal}
+          onOpenCart={() => setIsCartOpen(true)}
+          onOpenProduct={setActiveProduct}
           onOpenInfo={handleOpenInfo}
           onShareStore={handleShareStore}
           onExploreCatalog={handleExploreCatalog}
@@ -378,26 +374,23 @@ export function App() {
 
         <section
           id="catalogo"
-          className="mx-auto max-w-6xl scroll-mt-20 px-4 pt-8 sm:px-6 sm:pt-12 lg:px-8"
+          className="mx-auto max-w-6xl scroll-mt-24 px-4 pt-9 sm:px-6 sm:pt-12 lg:px-8"
         >
-          <div className="mb-6 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+          <div className="mb-6 flex flex-col justify-between gap-2 border-b-2 border-ink/15 pb-4 sm:flex-row sm:items-end">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-court">
-                Catálogo
+              <p className="font-mono text-[11px] font-extrabold uppercase tracking-[0.2em] text-court">
+                // ZONA DE EQUIPAMIENTO
               </p>
-              <h2 className="mt-1 font-serif text-3xl font-semibold text-ink sm:text-4xl">
+              <h2 className="mt-1 font-display text-4xl font-black uppercase italic leading-none tracking-wide text-ink sm:text-5xl">
                 {showFavoritesOnly
-                  ? "Tus guardados"
+                  ? "Tus Artículos Guardados"
                   : selectedCategory === "todos"
-                    ? "Todo el equipamiento"
+                    ? "Catálogo Oficial de Cancha"
                     : getCategoryLabel(selectedCategory)}
               </h2>
             </div>
-            <p className="text-xs text-muted">
-              Cupón de bienvenida:{" "}
-              <span className="rounded-full border border-court/20 bg-court-soft px-2.5 py-0.5 font-mono font-semibold text-court">
-                TENNIS10
-              </span>
+            <p className="font-mono text-xs font-bold uppercase tracking-wider text-muted">
+              Selecciona tus artículos y pide en 1 clic por WhatsApp
             </p>
           </div>
 
@@ -416,23 +409,23 @@ export function App() {
           />
 
           {filteredProducts.length === 0 ? (
-            <div className="mt-10 rounded-3xl border border-border bg-surface px-6 py-14 text-center">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-stone text-subtle">
-                <SearchX className="h-5 w-5" />
+            <div className="mt-10 rounded-2xl border-2 border-ink/15 bg-surface px-6 py-14 text-center">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-concrete text-court">
+                <SearchX className="h-6 w-6" />
               </div>
-              <h3 className="mt-4 font-serif text-2xl font-medium text-ink">
-                No encontramos productos
+              <h3 className="mt-4 font-display text-3xl font-black uppercase italic text-ink">
+                Sin resultados en cancha
               </h3>
               <p className="mx-auto mt-1.5 max-w-sm text-xs leading-relaxed text-muted">
-                Prueba con otro término de búsqueda o limpia los filtros para
-                explorar todo el catálogo de Tennis House.
+                Prueba otra palabra o restablece los filtros para ver todos los
+                artículos disponibles de Tennis House.
               </p>
               <button
                 type="button"
                 onClick={handleResetFilters}
-                className="mt-5 cursor-pointer rounded-full bg-court px-5 py-2.5 text-xs font-semibold text-chalk transition-colors hover:bg-court-hover"
+                className="mt-5 cursor-pointer rounded-lg border-2 border-arena bg-volt px-5 py-2.5 font-display text-base font-black uppercase tracking-wider text-arena shadow-[3px_3px_0px_#07140E] transition-colors hover:bg-volt-hover"
               >
-                Limpiar filtros
+                Ver todo el catálogo
               </button>
             </div>
           ) : (
@@ -486,7 +479,10 @@ export function App() {
       <CartDrawer
         isOpen={isCartOpen}
         cart={cart}
-        savedCustomer={savedCustomer}
+        savedCustomer={{
+          customerName: savedCustomer?.customerName ?? "",
+          notes: savedCustomer?.notes ?? "",
+        }}
         onSaveCustomer={setSavedCustomer}
         onClose={() => setIsCartOpen(false)}
         onUpdateQty={handleUpdateQty}

@@ -9,12 +9,12 @@ export function Toast({ message }: ToastProps) {
 
   return (
     <div
-      className="pointer-events-none fixed inset-x-0 top-20 z-[60] flex justify-center px-4"
+      className="pointer-events-none fixed inset-x-0 top-24 z-[60] flex justify-center px-4"
       role="status"
       aria-live="polite"
     >
-      <div className="animate-slide-up inline-flex items-center gap-2 rounded-full border border-court-hover bg-ink px-4 py-2.5 text-xs font-medium text-chalk shadow-lg">
-        <span className="flex h-4 w-4 items-center justify-center rounded-full bg-volt text-ink">
+      <div className="animate-slide-up inline-flex items-center gap-2.5 rounded-lg border-2 border-volt bg-arena px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-white shadow-xl">
+        <span className="flex h-4 w-4 items-center justify-center rounded-sm bg-volt text-arena">
           <Check className="h-3 w-3 stroke-[3]" />
         </span>
         <span>{message}</span>

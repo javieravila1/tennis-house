@@ -7,79 +7,99 @@ interface TennisHouseLogoProps {
 export function TennisHouseLogo({
   size = "md",
   showTagline = false,
-  inverted = false,
+  inverted = true,
 }: TennisHouseLogoProps) {
-  const iconDim = size === "sm" ? 28 : size === "lg" ? 44 : 34;
+  const iconDim = size === "sm" ? 32 : size === "lg" ? 46 : 38;
   const wordmarkClass =
     size === "sm"
-      ? "text-lg tracking-[0.02em]"
+      ? "text-2xl tracking-[0.03em]"
       : size === "lg"
-        ? "text-3xl sm:text-4xl tracking-[0.01em]"
-        : "text-xl sm:text-2xl tracking-[0.02em]";
+        ? "text-4xl sm:text-5xl tracking-[0.03em]"
+        : "text-3xl tracking-[0.03em]";
 
   return (
     <div className="inline-flex items-center gap-2.5 select-none">
+      {/* Technical Court + Optic Ball Crest */}
       <svg
         width={iconDim}
         height={iconDim}
-        viewBox="0 0 36 36"
+        viewBox="0 0 40 40"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
         className="shrink-0"
       >
         <rect
-          width="36"
-          height="36"
-          rx="10"
-          fill={inverted ? "#F8F7F4" : "#143B29"}
+          x="1"
+          y="1"
+          width="38"
+          height="38"
+          rx="7"
+          fill={inverted ? "#0B1F16" : "#07140E"}
+          stroke="#D4FF00"
+          strokeWidth="2"
         />
+        {/* Inner Court Service Box Blueprint */}
         <rect
           x="5.5"
           y="5.5"
-          width="25"
-          height="25"
-          rx="6"
-          stroke={inverted ? "#143B29" : "#F8F7F4"}
+          width="29"
+          height="29"
+          rx="3"
+          stroke="#FFFFFF"
+          strokeOpacity="0.24"
+          strokeWidth="1.2"
+        />
+        <line
+          x1="5.5"
+          y1="20"
+          x2="34.5"
+          y2="20"
+          stroke="#FFFFFF"
           strokeOpacity="0.28"
-          strokeWidth="1"
+          strokeWidth="1.2"
         />
-        <circle
-          cx="18"
-          cy="18"
-          r="8.25"
-          stroke={inverted ? "#143B29" : "#F8F7F4"}
-          strokeWidth="1.45"
+        <line
+          x1="20"
+          y1="5.5"
+          x2="20"
+          y2="34.5"
+          stroke="#FFFFFF"
+          strokeOpacity="0.22"
+          strokeWidth="1.2"
         />
+        {/* Optic Volt Tennis Ball */}
+        <circle cx="20" cy="20" r="8.5" fill="#D4FF00" />
         <path
-          d="M11.7 12.6C14.8 14.9 14.8 21.1 11.7 23.4"
-          stroke="#CFE83B"
-          strokeWidth="1.5"
+          d="M14 14.8C17.1 17 17.1 23 14 25.2"
+          stroke="#07140E"
+          strokeWidth="1.9"
           strokeLinecap="round"
         />
         <path
-          d="M24.3 12.6C21.2 14.9 21.2 21.1 24.3 23.4"
-          stroke="#CFE83B"
-          strokeWidth="1.5"
+          d="M26 14.8C22.9 17 22.9 23 26 25.2"
+          stroke="#07140E"
+          strokeWidth="1.9"
           strokeLinecap="round"
         />
       </svg>
 
       <div className="flex flex-col leading-none">
         <span
-          className={`font-serif font-semibold ${wordmarkClass} ${
-            inverted ? "text-chalk" : "text-ink"
+          className={`font-display font-black uppercase italic ${wordmarkClass} ${
+            inverted ? "text-white" : "text-ink"
           }`}
         >
-          Tennis <span className="italic font-medium">House</span>
+          TENNIS{" "}
+          <span className={inverted ? "text-volt" : "text-court"}>HOUSE</span>
         </span>
         {showTagline && (
           <span
-            className={`mt-1 text-[10px] font-medium uppercase tracking-[0.2em] ${
-              inverted ? "text-chalk/70" : "text-muted"
+            className={`mt-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.22em] ${
+              inverted ? "text-volt/80" : "text-muted"
             }`}
           >
-            Equipamiento &amp; Club
+            PRO SHOP // CANCHA &amp; GEAR
           </span>
         )}
       </div>

@@ -1,19 +1,11 @@
-import {
-  Clock,
-  CreditCard,
-  ExternalLink,
-  MessageCircle,
-  Ruler,
-  Truck,
-  X,
-} from "lucide-react";
+import { Clock, ExternalLink, MessageCircle, Ruler, X } from "lucide-react";
 import { useEffect } from "react";
 import { STORE_CONFIG } from "../config/store";
 import type { OrderRecord } from "../types/store";
 import { formatPrice } from "../utils/format";
 import { buildDirectWhatsAppUrl, buildWhatsAppUrl } from "../utils/whatsapp";
 
-export type InfoTab = "envios" | "grip" | "pedidos";
+export type InfoTab = "grip" | "pedidos";
 
 interface StoreInfoModalProps {
   isOpen: boolean;
@@ -34,7 +26,7 @@ const GRIP_SIZES = [
     size: "L2",
     inches: '4 1/4"',
     mm: "108 mm",
-    note: "Más popular en mujeres y manos medianas",
+    note: "Muy usada en manos medianas",
   },
   {
     size: "L3",
@@ -75,150 +67,83 @@ export function StoreInfoModal({
 
   return (
     <div
-      className="animate-fade-in fixed inset-0 z-50 flex items-end justify-center bg-ink/45 p-0 backdrop-blur-[2px] sm:items-center sm:p-6"
+      className="animate-fade-in fixed inset-0 z-50 flex items-end justify-center bg-arena/75 p-0 backdrop-blur-xs sm:items-center sm:p-6"
       role="dialog"
       aria-modal="true"
-      aria-label="Información de Tennis House"
+      aria-label="Centro técnico Tennis House"
       onClick={onClose}
     >
       <div
-        className="animate-sheet-responsive flex max-h-[88vh] w-full max-w-xl flex-col overflow-hidden rounded-t-3xl border border-border bg-surface shadow-2xl sm:rounded-3xl"
+        className="animate-sheet-responsive flex max-h-[88vh] w-full max-w-xl flex-col overflow-hidden rounded-t-2xl border-2 border-arena bg-surface shadow-2xl sm:rounded-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-border px-5 py-4">
-          <h2 className="font-serif text-2xl font-semibold text-ink">
-            Guía &amp; Atención
-          </h2>
+        <div className="flex items-center justify-between border-b-2 border-volt/35 bg-arena px-5 py-4 text-white">
+          <div>
+            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-volt">
+              TENNIS HOUSE // PRO SHOP
+            </p>
+            <h2 className="font-display text-2xl font-black uppercase italic leading-none">
+              Centro Técnico &amp; Pedidos
+            </h2>
+          </div>
           <button
             type="button"
             onClick={onClose}
-            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-border bg-chalk text-ink transition-colors hover:bg-stone"
+            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-white/20 bg-white/10 text-volt transition-colors hover:border-volt"
             aria-label="Cerrar ventana"
           >
-            <X className="h-4 w-4" />
+            <X className="h-4 w-4 stroke-[2.5]" />
           </button>
         </div>
 
-        {/* Tabs */}
-        <div className="flex gap-1.5 border-b border-border bg-chalk px-5 py-2.5">
-          <button
-            type="button"
-            onClick={() => onTabChange("envios")}
-            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-              activeTab === "envios"
-                ? "bg-court text-chalk"
-                : "text-muted hover:bg-stone hover:text-ink"
-            }`}
-          >
-            <Truck className="h-3.5 w-3.5" />
-            Envíos &amp; Pagos
-          </button>
+        {/* 2 Tabs Only: Technical Grip Guide & WhatsApp Orders */}
+        <div className="flex gap-2 border-b-2 border-ink/10 bg-concrete px-5 py-2.5">
           <button
             type="button"
             onClick={() => onTabChange("grip")}
-            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg border-2 px-3.5 py-1.5 font-display text-base font-extrabold uppercase tracking-wider transition-all ${
               activeTab === "grip"
-                ? "bg-court text-chalk"
-                : "text-muted hover:bg-stone hover:text-ink"
+                ? "border-arena bg-arena text-volt"
+                : "border-ink/15 bg-surface text-ink hover:border-ink"
             }`}
           >
             <Ruler className="h-3.5 w-3.5" />
-            Guía de Grip
+            <span>Guía de Grip &amp; Tensión</span>
           </button>
+
           <button
             type="button"
             onClick={() => onTabChange("pedidos")}
-            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg border-2 px-3.5 py-1.5 font-display text-base font-extrabold uppercase tracking-wider transition-all ${
               activeTab === "pedidos"
-                ? "bg-court text-chalk"
-                : "text-muted hover:bg-stone hover:text-ink"
+                ? "border-arena bg-arena text-volt"
+                : "border-ink/15 bg-surface text-ink hover:border-ink"
             }`}
           >
             <Clock className="h-3.5 w-3.5" />
-            Mis Pedidos
+            <span>Mis Pedidos</span>
             {orders.length > 0 && (
-              <span className="tabular-nums opacity-80">({orders.length})</span>
+              <span className="font-mono text-xs tabular-nums">
+                ({orders.length})
+              </span>
             )}
           </button>
         </div>
 
         <div className="pb-safe flex-1 space-y-5 overflow-y-auto p-5">
-          {activeTab === "envios" && (
-            <>
-              <div className="rounded-2xl border border-border bg-chalk p-4">
-                <div className="flex items-center gap-2 text-xs font-semibold text-court">
-                  <Truck className="h-4 w-4" />
-                  <span>Envíos y tiempos</span>
-                </div>
-                <ul className="mt-2.5 space-y-2 text-xs leading-relaxed text-muted">
-                  <li>
-                    • <strong className="text-ink">Envío estándar:</strong>{" "}
-                    {formatPrice(STORE_CONFIG.shipping.standardFee)} (entrega
-                    estimada {STORE_CONFIG.shipping.estimatedDays}).
-                  </li>
-                  <li>
-                    • <strong className="text-ink">Envío gratis:</strong> en
-                    pedidos desde{" "}
-                    {formatPrice(STORE_CONFIG.shipping.freeThreshold)}.
-                  </li>
-                  <li>
-                    • <strong className="text-ink">Retiro sin costo:</strong>{" "}
-                    {STORE_CONFIG.shipping.pickupPoint}.
-                  </li>
-                  <li>
-                    • <strong className="text-ink">Horario de atención:</strong>{" "}
-                    {STORE_CONFIG.schedule}.
-                  </li>
-                </ul>
-              </div>
-
-              <div className="rounded-2xl border border-border bg-chalk p-4">
-                <div className="flex items-center gap-2 text-xs font-semibold text-court">
-                  <CreditCard className="h-4 w-4" />
-                  <span>Medios de pago</span>
-                </div>
-                <div className="mt-2.5 flex flex-wrap gap-2">
-                  {STORE_CONFIG.paymentMethods.map((method) => (
-                    <span
-                      key={method}
-                      className="rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-medium text-ink"
-                    >
-                      {method}
-                    </span>
-                  ))}
-                </div>
-                <p className="mt-3 text-[11px] leading-relaxed text-muted">
-                  No pagas nada aquí: al enviar tu pedido por WhatsApp
-                  confirmamos stock al instante y coordinamos el pago y envío
-                  contigo.
-                </p>
-              </div>
-
-              <a
-                href={buildDirectWhatsAppUrl(STORE_CONFIG.whatsappNumber)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-court text-xs font-semibold text-chalk transition-colors hover:bg-court-hover"
-              >
-                <MessageCircle className="h-4 w-4" />
-                <span>Hablar con un asesor en WhatsApp</span>
-              </a>
-            </>
-          )}
-
           {activeTab === "grip" && (
             <>
               <p className="text-xs leading-relaxed text-muted">
                 Sujeta la raqueta con empuñadura de derecha: entre las puntas de
-                los dedos y la base del pulgar debe caber cómodamente{" "}
-                <strong className="text-ink">un dedo índice</strong>. Si dudas
-                entre dos tallas, elige la menor: siempre puedes sumar un
-                overgrip.
+                los dedos y la base del pulgar debe caber{" "}
+                <strong className="text-ink">un dedo índice</strong>. Un{" "}
+                <strong className="text-ink">overgrip nuevo</strong> mejora la
+                tracción, absorbe el sudor y suma aprox. 0.5 mm al agarre.
               </p>
 
-              <div className="overflow-hidden rounded-2xl border border-border">
+              <div className="overflow-hidden rounded-xl border-2 border-ink/15">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-chalk text-[10px] font-semibold uppercase tracking-[0.12em] text-subtle">
+                  <thead className="bg-arena font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-volt">
                     <tr>
                       <th className="px-3.5 py-2.5">Talla</th>
                       <th className="px-3.5 py-2.5">Pulgadas</th>
@@ -228,13 +153,13 @@ export function StoreInfoModal({
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-border bg-surface">
+                  <tbody className="divide-y divide-ink/10 bg-surface">
                     {GRIP_SIZES.map((row) => (
                       <tr key={row.size}>
-                        <td className="px-3.5 py-2.5 font-mono font-semibold text-court">
+                        <td className="px-3.5 py-2.5 font-mono font-extrabold text-court">
                           {row.size}
                         </td>
-                        <td className="px-3.5 py-2.5 font-mono text-ink">
+                        <td className="px-3.5 py-2.5 font-mono font-bold text-ink">
                           {row.inches}
                         </td>
                         <td className="px-3.5 py-2.5 font-mono text-muted">
@@ -249,31 +174,45 @@ export function StoreInfoModal({
                 </table>
               </div>
 
-              <div className="rounded-2xl border border-border bg-chalk p-4">
-                <h3 className="text-xs font-semibold text-ink">
-                  Referencia rápida de tensión de encordado
+              <div className="rounded-xl border-2 border-ink/12 bg-concrete p-4">
+                <h3 className="font-mono text-[11px] font-extrabold uppercase tracking-wider text-ink">
+                  Referencia rápida de tensión en cancha
                 </h3>
-                <div className="mt-2 grid grid-cols-2 gap-3 text-xs">
-                  <div className="rounded-xl border border-border bg-surface p-3">
-                    <p className="font-semibold text-court">Más potencia</p>
-                    <p className="mt-0.5 font-mono text-[11px] text-ink">
-                      48 – 52 lb
+                <div className="mt-2.5 grid grid-cols-2 gap-3 text-xs">
+                  <div className="rounded-lg border border-ink/12 bg-surface p-3">
+                    <p className="font-display text-lg font-black uppercase text-court">
+                      Más Potencia
+                    </p>
+                    <p className="font-mono text-xs font-extrabold text-ink">
+                      48 – 52 LB
                     </p>
                     <p className="mt-1 text-[11px] text-muted">
-                      Mayor efecto trampolín y confort en brazo.
+                      Mayor salida de bola y confort en brazo.
                     </p>
                   </div>
-                  <div className="rounded-xl border border-border bg-surface p-3">
-                    <p className="font-semibold text-clay">Más control</p>
-                    <p className="mt-0.5 font-mono text-[11px] text-ink">
-                      53 – 57 lb
+                  <div className="rounded-lg border border-ink/12 bg-surface p-3">
+                    <p className="font-display text-lg font-black uppercase text-clay">
+                      Más Control
+                    </p>
+                    <p className="font-mono text-xs font-extrabold text-ink">
+                      53 – 57 LB
                     </p>
                     <p className="mt-1 text-[11px] text-muted">
-                      Respuesta firme y precisa para swings rápidos.
+                      Precisión firme para swings completos.
                     </p>
                   </div>
                 </div>
               </div>
+
+              <a
+                href={buildDirectWhatsAppUrl(STORE_CONFIG.whatsappNumber)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-volt font-display text-lg font-black uppercase tracking-wider text-arena transition-colors hover:bg-volt-hover"
+              >
+                <MessageCircle className="h-4 w-4 stroke-[2.5]" />
+                <span>Asesoría directa por WhatsApp</span>
+              </a>
             </>
           )}
 
@@ -282,12 +221,12 @@ export function StoreInfoModal({
               {orders.length === 0 ? (
                 <div className="py-10 text-center">
                   <Clock className="mx-auto h-8 w-8 text-subtle" />
-                  <p className="mt-3 font-serif text-xl font-medium text-ink">
-                    Aún no hay pedidos guardados
+                  <p className="mt-3 font-display text-2xl font-black uppercase italic text-ink">
+                    Sin pedidos guardados aún
                   </p>
                   <p className="mt-1 text-xs text-muted">
-                    Los pedidos que envíes por WhatsApp desde este dispositivo
-                    aparecerán aquí para reenviarlos fácilmente.
+                    Tus pedidos enviados a WhatsApp desde este navegador quedan
+                    guardados aquí por si quieres repetirlos en un toque.
                   </p>
                 </div>
               ) : (
@@ -295,26 +234,26 @@ export function StoreInfoModal({
                   {orders.map((order) => (
                     <li
                       key={order.ref}
-                      className="rounded-2xl border border-border bg-chalk p-4"
+                      className="rounded-xl border-2 border-ink/15 bg-concrete p-4"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <span className="font-mono text-xs font-semibold text-court">
+                          <span className="rounded bg-arena px-2 py-0.5 font-mono text-xs font-extrabold text-volt">
                             {order.ref}
                           </span>
-                          <p className="mt-0.5 text-[11px] text-muted">
-                            {new Date(order.createdAt).toLocaleString("es-ES", {
+                          <p className="mt-1 font-mono text-[11px] text-muted">
+                            {new Date(order.createdAt).toLocaleString("es-CO", {
                               dateStyle: "medium",
                               timeStyle: "short",
                             })}
                           </p>
                         </div>
-                        <span className="font-mono text-sm font-semibold text-ink tabular-nums">
+                        <span className="font-mono text-base font-extrabold text-ink tabular-nums">
                           {formatPrice(order.total)}
                         </span>
                       </div>
 
-                      <ul className="mt-2.5 space-y-1 border-t border-border/80 pt-2.5 text-xs text-muted">
+                      <ul className="mt-2.5 space-y-1 border-t border-ink/10 pt-2.5 text-xs font-medium text-ink">
                         {order.items.map((item, idx) => (
                           <li key={`${order.ref}-${idx}`} className="truncate">
                             {item.quantity}× {item.name}
@@ -330,10 +269,10 @@ export function StoreInfoModal({
                         )}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-3 inline-flex h-9 items-center gap-1.5 rounded-full border border-court/25 bg-surface px-3.5 text-xs font-semibold text-court transition-colors hover:bg-court hover:text-chalk"
+                        className="mt-3 inline-flex h-9 items-center gap-1.5 rounded-lg bg-arena px-3.5 font-display text-sm font-extrabold uppercase tracking-wider text-volt transition-colors hover:bg-volt hover:text-arena"
                       >
                         <ExternalLink className="h-3.5 w-3.5" />
-                        Reenviar por WhatsApp
+                        <span>Reenviar por WhatsApp</span>
                       </a>
                     </li>
                   ))}

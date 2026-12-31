@@ -1,33 +1,37 @@
 @import "tailwindcss";
 
 @theme {
-  --color-chalk: #f8f7f4;
+  --color-arena: #07140e;
+  --color-arena-elevated: #0c2217;
+  --color-court: #0f3322;
+  --color-court-hover: #164830;
+  --color-court-soft: #e1ece5;
+  --color-hardcourt-blue: #0d3656;
+  --color-volt: #d4ff00;
+  --color-volt-hover: #e2ff4d;
+  --color-clay: #e84c22;
+  --color-clay-soft: #fdebe6;
+  --color-concrete: #ebeeea;
   --color-surface: #ffffff;
-  --color-stone: #f1efea;
-  --color-studio: #f3f1ec;
-  --color-border: #e5e2dc;
-  --color-border-strong: #d5d1c8;
-  --color-court: #143b29;
-  --color-court-hover: #1c4f38;
-  --color-court-soft: #eaf0ec;
-  --color-clay: #c85a32;
-  --color-clay-soft: #f9ede8;
-  --color-volt: #cfe83b;
-  --color-ink: #121413;
-  --color-muted: #5a625e;
-  --color-subtle: #8a928e;
+  --color-stone: #dfe5de;
+  --color-studio: #f4f6f3;
+  --color-border: #ccd4cd;
+  --color-border-strong: #9aa79d;
+  --color-ink: #07140e;
+  --color-muted: #45534c;
+  --color-subtle: #6e7d75;
 
-  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-display:
+    "Barlow Condensed", "Arial Narrow", Impact, system-ui, sans-serif;
   --font-sans:
-    "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont,
-    sans-serif;
+    "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: var(--color-chalk);
+    background-color: var(--color-concrete);
     color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-tap-highlight-color: transparent;
@@ -42,7 +46,7 @@
   select,
   input,
   textarea {
-    outline-color: var(--color-court);
+    outline-color: var(--color-volt);
   }
 }
 
@@ -50,15 +54,85 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Hairline tennis court background geometry */
-.court-grid-bg {
+/* Night-Session Hardcourt Stadium Arena */
+.arena-court-bg {
+  background-color: #07140e;
   background-image:
-    linear-gradient(to right, rgba(20, 59, 41, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(20, 59, 41, 0.045) 1px, transparent 1px);
-  background-size: 72px 72px;
+    radial-gradient(
+      ellipse 65% 55% at 85% 18%,
+      rgba(13, 54, 86, 0.52),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 55% 50% at 15% 85%,
+      rgba(22, 72, 48, 0.55),
+      transparent 70%
+    ),
+    radial-gradient(circle at 50% 0%, rgba(212, 255, 0, 0.09), transparent 45%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    56px 56px,
+    56px 56px;
 }
 
-/* Hide scrollbars on horizontal category pill strips */
+/* Tennis Net Mesh Micro-Texture */
+.net-mesh {
+  background-image:
+    linear-gradient(45deg, rgba(212, 255, 0, 0.07) 1px, transparent 1px),
+    linear-gradient(-45deg, rgba(212, 255, 0, 0.07) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
+/* Concrete Outer Court Grid */
+.concrete-court-bg {
+  background-color: #ebeeea;
+  background-image:
+    linear-gradient(to right, rgba(7, 20, 14, 0.038) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(7, 20, 14, 0.038) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Tactile Pro-Shop Athletic Card */
+.pro-card {
+  border: 2px solid rgba(7, 20, 14, 0.14);
+  background-color: #ffffff;
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s ease;
+}
+
+.pro-card:hover {
+  border-color: #07140e;
+  transform: translate(-2px, -3px);
+  box-shadow: 5px 5px 0px #07140e;
+}
+
+/* Infinite Stadium Ticker Marquee */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Hide scrollbars on horizontal category strips */
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -107,30 +181,26 @@
 }
 
 .animate-fade-in {
-  animation: fadeIn 0.22s ease-out both;
+  animation: fadeIn 0.2s ease-out both;
 }
 
 .animate-slide-up {
-  animation: slideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: slideUp 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-drawer-right {
-  animation: slideInRight 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.animate-drawer-bottom {
-  animation: slideInBottom 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: slideInRight 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (min-width: 640px) {
   .animate-sheet-responsive {
-    animation: slideUp 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: slideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 }
 
 @media (max-width: 639px) {
   .animate-sheet-responsive {
-    animation: slideInBottom 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: slideInBottom 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 }
 

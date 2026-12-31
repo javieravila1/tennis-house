@@ -18,73 +18,47 @@ export function generateOrderRef(): string {
 export interface BuildOrderMessageParams {
   ref: string;
   items: OrderRecordItem[];
-  subtotal: number;
-  discount: number;
-  promoCode: string | null;
-  shipping: number;
   total: number;
   form: CheckoutForm;
 }
 
 export function buildOrderMessage(params: BuildOrderMessageParams): string {
-  const { ref, items, subtotal, discount, promoCode, shipping, total, form } =
-    params;
+  const { ref, items, total, form } = params;
 
   const lines: string[] = [
-    `*Nuevo pedido — ${STORE_CONFIG.name}*`,
+    `🎾 *PEDIDO — ${STORE_CONFIG.name.toUpperCase()}*`,
     `Ref: ${ref}`,
     "",
-    "*Productos:*",
+    "*Bolso seleccionado:*",
   ];
 
   for (const item of items) {
-    const variantPart = item.variantLabel ? ` (${item.variantLabel})` : "";
+    const variantPart = item.variantLabel ? ` [${item.variantLabel}]` : "";
     lines.push(
       `• ${item.quantity}x ${item.name}${variantPart} — ${formatPrice(item.lineTotal)}`,
     );
   }
 
   lines.push("");
-  lines.push(`Subtotal: ${formatPrice(subtotal)}`);
+  lines.push(`*TOTAL: ${formatPrice(total)}*`);
 
-  if (discount > 0 && promoCode) {
-    lines.push(`Descuento (${promoCode}): -${formatPrice(discount)}`);
-  }
+  const cleanName = (form.customerName ?? "").trim();
+  const cleanNotes = (form.notes ?? "").trim();
 
-  if (form.deliveryMethod === "retiro") {
-    lines.push("Entrega: Retiro en club / tienda ($0)");
-  } else {
-    lines.push(
-      `Envío a domicilio: ${shipping === 0 ? "Gratis" : formatPrice(shipping)}`,
-    );
-  }
-
-  lines.push(`*Total estimado: ${formatPrice(total)}*`);
-  lines.push("");
-  lines.push("*Datos del cliente:*");
-  lines.push(`Nombre: ${form.customerName.trim()}`);
-
-  if (form.phone.trim()) {
-    lines.push(`Teléfono: ${form.phone.trim()}`);
-  }
-
-  if (form.deliveryMethod === "domicilio") {
-    const locationParts = [form.address.trim(), form.city.trim()]
-      .filter(Boolean)
-      .join(", ");
-    lines.push(`Dirección: ${locationParts}`);
-  } else {
-    lines.push(`Punto de retiro: ${STORE_CONFIG.shipping.pickupPoint}`);
-  }
-
-  lines.push(`Pago: ${form.paymentMethod}`);
-
-  if (form.notes.trim()) {
-    lines.push(`Notas: ${form.notes.trim()}`);
+  if (cleanName || cleanNotes) {
+    lines.push("");
+    if (cleanName) {
+      lines.push(`Jugador / Cliente: ${cleanName}`);
+    }
+    if (cleanNotes) {
+      lines.push(`Nota: ${cleanNotes}`);
+    }
   }
 
   lines.push("");
-  lines.push("Quedo atento a la confirmación. ¡Gracias!");
+  lines.push(
+    "Hola Tennis House, quiero pedir estos artículos y coordinar entrega y pago por acá.",
+  );
 
   return lines.join("\n");
 }
@@ -97,7 +71,7 @@ export function buildWhatsAppUrl(phone: string, text: string): string {
 export function buildDirectWhatsAppUrl(phone: string): string {
   return buildWhatsAppUrl(
     phone,
-    `Hola ${STORE_CONFIG.name}, vengo desde Instagram y me gustaría hacer una consulta sobre productos de tenis.`,
+    `Hola ${STORE_CONFIG.name}, quiero consultar por equipamiento y accesorios de tenis disponibles.`,
   );
 }
 
@@ -107,6 +81,20 @@ export function buildProductInquiryUrl(
   selectedOptionsLabel: string,
 ): string {
   const variant = selectedOptionsLabel ? ` (${selectedOptionsLabel})` : "";
-  const text = `Hola ${STORE_CONFIG.name}, quiero consultar disponibilidad y detalles de: *${product.name}*${variant}.`;
+  const text = `Hola ${STORE_CONFIG.name}, quiero consultar disponibilidad de: *${product.name}*${variant} (${formatPrice(product.price)}).`;
   return buildWhatsAppUrl(phone, text);
+}
+
+/**
+ * Convierte la cantidad de artículos en marcador real de tenis (00, 15, 30, 40, AD)
+ */
+export function getTennisScore(itemCount: number): {
+  points: string;
+  label: string;
+} {
+  if (itemCount <= 0) return { points: "00", label: "LOVE · LISTO PARA SACAR" };
+  if (itemCount === 1) return { points: "15", label: "PRIMER PUNTO EN CANCHA" };
+  if (itemCount === 2) return { points: "30", label: "ENTRANDO EN RITMO" };
+  if (itemCount === 3) return { points: "40", label: "TRIPLE MATCH POINT" };
+  return { points: "AD", label: "VENTAJA · SET COMPLETO" };
 }
