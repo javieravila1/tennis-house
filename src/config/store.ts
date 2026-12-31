@@ -9,7 +9,7 @@ export const STORE_CONFIG: StoreConfig = {
   tagline: "Pro Shop & Equipamiento de Tenis",
   bio: "Raquetas, grips, antivibradores, pelotas Penn, muñequeras, protectores y forros listos para partido. Arma tu bolso de cancha y cierra tu pedido directo por WhatsApp.",
   whatsappNumber: "573053611201",
-  whatsappDisplay: "+57 305 361 1201",
+  whatsappDisplay: "Juan Carlos",
   schedule: "Atención directa por WhatsApp · Lun – Sáb",
   currency: {
     code: "COP",

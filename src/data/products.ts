@@ -538,3 +538,7 @@ export function getProductById(id: string): Product | undefined {
 export function getCategoryLabel(categoryId: string): string {
   return CATEGORIES.find((c) => c.id === categoryId)?.label ?? categoryId;
 }
+
+export function getCategoryShortLabel(categoryId: string): string {
+  return CATEGORIES.find((c) => c.id === categoryId)?.shortLabel ?? categoryId;
+}
