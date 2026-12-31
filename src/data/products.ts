@@ -459,70 +459,29 @@ export const PRODUCTS: Product[] = [
     tags: ["protector", "tiras", "precortadas", "marco"],
   },
 
-  // PELOTAS (2)
+  // PELOTAS (1 - Dato real)
   {
-    id: "balls-can-championship",
-    slug: "tubo-pelotas-championship-x3",
-    name: "Tubo Pelotas Championship (x3)",
+    id: "pelotas-penn-championship",
+    slug: "pelotas-penn-championship-x3",
+    name: "Pelotas Penn Championship (Tubo x3)",
     category: "pelotas",
     price: 32000,
-    shortDesc: "Presurizadas · Fieltro de lana natural",
+    shortDesc: "Tubo presurizado x3 · Fieltro de alta durabilidad",
     description:
-      "Rebote consistente y trayectoria estable desde el primer set. Núcleo de caucho de alta retención de presión cubierto con fieltro tejido de alta visibilidad para todo tipo de partidos.",
-    image: img("balls-can.svg"),
+      "Pelotas de tenis Penn Championship presurizadas (tubo x3). Rebote consistente, gran visibilidad y durabilidad confiable para entrenamiento y partidos.",
+    image: img("pelotas-penn-championship.jpg"),
+    imageFit: "contain",
     badge: "Más vendido",
     inStock: true,
     featured: true,
-    optionGroups: [
-      {
-        id: "superficie",
-        name: "Superficie",
-        type: "pill",
-        choices: [
-          { id: "all-court", label: "All Court" },
-          { id: "clay", label: "Clay / Arcilla" },
-        ],
-      },
-    ],
+    optionGroups: [],
     specs: [
+      { label: "Marca", value: "Penn" },
+      { label: "Referencia", value: "Championship" },
       { label: "Presentación", value: "Tubo presurizado x3" },
-      { label: "Fieltro", value: "Lana tejida de alta densidad" },
-      { label: "Aprobación", value: "Estándar de torneo" },
-      { label: "Visibilidad", value: "Amarillo óptico" },
+      { label: "Color", value: "Amarillo óptico" },
     ],
-    tags: ["pelotas", "tubo", "championship", "all court", "clay"],
-  },
-  {
-    id: "balls-pack-4",
-    slug: "pack-torneo-4-tubos-12-pelotas",
-    name: "Pack Torneo 4 Tubos (12 Pelotas)",
-    category: "pelotas",
-    price: 115000,
-    compareAtPrice: 128000,
-    shortDesc: "Ideal para clases, clubes y dobles",
-    description:
-      "Cuatro tubos presurizados con el mismo rendimiento de competición a un precio preferencial. Pensado para sesiones de entrenamiento, torneos de fin de semana o jugadores frecuentes.",
-    image: img("balls-can.svg"),
-    badge: "Ahorro",
-    inStock: true,
-    optionGroups: [
-      {
-        id: "superficie",
-        name: "Superficie",
-        type: "pill",
-        choices: [
-          { id: "all-court", label: "All Court" },
-          { id: "clay", label: "Clay / Arcilla" },
-        ],
-      },
-    ],
-    specs: [
-      { label: "Presentación", value: "4 tubos (12 pelotas)" },
-      { label: "Fieltro", value: "Alta durabilidad" },
-      { label: "Ahorro", value: "$13.000 vs compra individual" },
-      { label: "Uso", value: "Entrenamiento & Partido" },
-    ],
-    tags: ["pelotas", "pack", "torneo", "doce", "ahorro"],
+    tags: ["pelotas", "bolas", "penn", "championship", "tubo", "tenis"],
   },
 
   // MUÑEQUERAS (2)

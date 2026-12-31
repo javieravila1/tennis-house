@@ -166,7 +166,7 @@ export function CartDrawer({
       "dampener-head",
       "dampener-wilson",
       "grip-convencional",
-      "balls-can-championship",
+      "pelotas-penn-championship",
     ];
     return priorityOrder
       .map((id) => PRODUCTS.find((p) => p.id === id))
