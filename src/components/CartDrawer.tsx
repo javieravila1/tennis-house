@@ -30,7 +30,6 @@ import {
   buildOrderMessage,
   buildWhatsAppUrl,
   generateOrderRef,
-  getTennisScore,
 } from "../utils/whatsapp";
 
 type DrawerStep = "bag" | "confirmed";
@@ -132,8 +131,6 @@ export function CartDrawer({
     [detailedItems],
   );
 
-  const score = getTennisScore(totalUnits);
-
   const crossSellProducts = useMemo(() => {
     const inCartIds = new Set(cart.map((c) => c.productId));
     const priorityOrder = [
@@ -232,13 +229,8 @@ export function CartDrawer({
           <div>
             <div className="flex items-center gap-2">
               <h2 className="font-display text-2xl font-black uppercase italic leading-none tracking-wide text-white">
-                {step === "confirmed" ? "PEDIDO EN CANCHA" : "TU BOLSO"}
+                {step === "confirmed" ? "PEDIDO LISTO" : "TU BOLSO"}
               </h2>
-              {step === "bag" && totalUnits > 0 && (
-                <span className="rounded bg-volt px-1.5 py-0.5 font-mono text-[10px] font-extrabold text-arena tabular-nums">
-                  PTS {score.points}
-                </span>
-              )}
             </div>
             {step === "bag" && (
               <p className="mt-1 font-mono text-[10px] font-bold uppercase tracking-wider text-white/60">
@@ -317,7 +309,7 @@ export function CartDrawer({
               <ShoppingBag className="h-7 w-7" />
             </div>
             <h3 className="mt-4 font-display text-3xl font-black uppercase italic text-ink">
-              BOLSO VACÍO (00 - 00)
+              BOLSO VACÍO
             </h3>
             <p className="mt-1.5 max-w-[260px] text-xs leading-relaxed text-muted">
               Suma grips, antivibradores, pelotas Penn o tu raqueta y envía el

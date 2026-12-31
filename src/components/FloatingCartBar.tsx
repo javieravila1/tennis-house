@@ -1,6 +1,5 @@
 import { ArrowRight, ShoppingBag } from "lucide-react";
 import { formatPrice } from "../utils/format";
-import { getTennisScore } from "../utils/whatsapp";
 
 interface FloatingCartBarProps {
   itemCount: number;
@@ -14,8 +13,6 @@ export function FloatingCartBar({
   onOpenCart,
 }: FloatingCartBarProps) {
   if (itemCount === 0) return null;
-
-  const score = getTennisScore(itemCount);
 
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-4 z-30 flex justify-center px-4 pb-[env(safe-area-inset-bottom)]">
@@ -32,9 +29,6 @@ export function FloatingCartBar({
             <div className="flex items-center gap-1.5">
               <span className="font-display text-base font-black uppercase tracking-wider text-white">
                 {itemCount} {itemCount === 1 ? "Artículo" : "Artículos"}
-              </span>
-              <span className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[10px] font-extrabold text-volt">
-                PTS {score.points}
               </span>
             </div>
             <p className="font-mono text-xs font-extrabold text-volt tabular-nums">

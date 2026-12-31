@@ -256,16 +256,10 @@ export function ProductModal({
         {/* Technical Specs & Variant Picker Column */}
         <div className="flex flex-1 flex-col overflow-y-auto md:col-span-6">
           <div className="flex-1 space-y-5 p-5 sm:p-6">
-            <div>
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[11px] font-extrabold uppercase tracking-[0.16em] text-court">
-                  // {getCategoryLabel(product.category)}
-                </span>
-                <span className="inline-flex items-center gap-1 rounded bg-court-soft px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-court">
-                  <Check className="h-3 w-3 stroke-[2.5]" />
-                  En Cancha
-                </span>
-              </div>
+            <div className="md:pr-32">
+              <span className="font-mono text-[11px] font-extrabold uppercase tracking-[0.16em] text-court">
+                // {getCategoryLabel(product.category)}
+              </span>
 
               <h2
                 id="product-modal-title"
@@ -274,7 +268,7 @@ export function ProductModal({
                 {product.name}
               </h2>
 
-              <div className="mt-3 flex items-baseline gap-2.5">
+              <div className="mt-3 flex flex-wrap items-center gap-2.5">
                 <span className="rounded-md bg-arena px-3 py-1 font-mono text-xl font-extrabold text-volt tabular-nums">
                   {formatPrice(unitPrice)}
                 </span>
@@ -283,6 +277,10 @@ export function ProductModal({
                     {formatPrice(product.compareAtPrice)}
                   </span>
                 )}
+                <span className="inline-flex items-center gap-1 rounded bg-court-soft px-2.5 py-1 font-mono text-[10px] font-bold uppercase text-court">
+                  <Check className="h-3 w-3 stroke-[2.5]" />
+                  Disponible
+                </span>
               </div>
             </div>
 

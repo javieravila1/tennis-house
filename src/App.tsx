@@ -363,9 +363,6 @@ export function App() {
 
       <main>
         <BioHero
-          cartCount={cartSummary.count}
-          cartSubtotal={cartSummary.subtotal}
-          onOpenCart={() => setIsCartOpen(true)}
           onOpenProduct={setActiveProduct}
           onOpenInfo={handleOpenInfo}
           onShareStore={handleShareStore}

@@ -3,13 +3,10 @@ import { STORE_CONFIG } from "../config/store";
 import { getProductById } from "../data/products";
 import type { Product } from "../types/store";
 import { formatPrice } from "../utils/format";
-import { buildDirectWhatsAppUrl, getTennisScore } from "../utils/whatsapp";
+import { buildDirectWhatsAppUrl } from "../utils/whatsapp";
 import type { InfoTab } from "./StoreInfoModal";
 
 interface BioHeroProps {
-  cartCount: number;
-  cartSubtotal: number;
-  onOpenCart: () => void;
   onOpenProduct: (product: Product) => void;
   onOpenInfo: (tab: InfoTab) => void;
   onShareStore: () => void;
@@ -17,20 +14,16 @@ interface BioHeroProps {
 }
 
 export function BioHero({
-  cartCount,
-  cartSubtotal,
-  onOpenCart,
   onOpenProduct,
   onOpenInfo,
   onShareStore,
   onExploreCatalog,
 }: BioHeroProps) {
   const directWhatsApp = buildDirectWhatsAppUrl(STORE_CONFIG.whatsappNumber);
-  const score = getTennisScore(cartCount);
 
   const heroRacket = getProductById("raqueta-salywee");
   const heroBalls = getProductById("pelotas-penn-championship");
-  const heroDampeners = getProductById("dampener-head");
+  const heroBag = getProductById("morral-head-tour-team");
 
   return (
     <section className="arena-court-bg relative overflow-hidden border-b-4 border-volt text-white">
@@ -143,56 +136,6 @@ export function BioHero({
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/75 sm:text-[15px]">
               {STORE_CONFIG.bio}
             </p>
-
-            {/* LIVE GRAND SLAM MATCH SCOREBOARD */}
-            <div className="mt-6 max-w-xl overflow-hidden rounded-xl border-2 border-white/15 bg-[#040B08]/90 shadow-2xl backdrop-blur-sm">
-              <div className="net-mesh flex items-center justify-between border-b border-white/10 px-3.5 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-white/60">
-                <span>COURT #01 · MARCADOR EN VIVO</span>
-                <span className="text-volt">{score.label}</span>
-              </div>
-
-              <div className="divide-y divide-white/10 font-mono text-xs">
-                {/* Player 1: Tennis House */}
-                <div className="grid grid-cols-12 items-center px-3.5 py-2.5">
-                  <div className="col-span-6 flex items-center gap-2 font-bold uppercase tracking-wider text-white sm:col-span-7">
-                    <span className="h-2 w-2 rounded-full bg-volt" />
-                    <span className="truncate">TENNIS HOUSE PRO</span>
-                  </div>
-                  <div className="col-span-2 text-center font-bold text-white/60">
-                    6
-                  </div>
-                  <div className="col-span-2 text-center font-bold text-white/60">
-                    6
-                  </div>
-                  <div className="col-span-2 text-right font-extrabold text-white sm:col-span-1 sm:text-center">
-                    40
-                  </div>
-                </div>
-
-                {/* Player 2: Shopper's Bag */}
-                <button
-                  type="button"
-                  onClick={cartCount > 0 ? onOpenCart : onExploreCatalog}
-                  className="grid w-full cursor-pointer grid-cols-12 items-center bg-white/[0.03] px-3.5 py-2.5 text-left transition-colors hover:bg-volt/10"
-                >
-                  <div className="col-span-6 flex items-center gap-2 font-bold uppercase tracking-wider text-volt sm:col-span-7">
-                    <span className="text-[10px] text-white/45">▸</span>
-                    <span className="truncate">
-                      TU BOLSO ({cartCount} {cartCount === 1 ? "ITEM" : "ITEMS"}
-                      )
-                    </span>
-                  </div>
-                  <div className="col-span-4 text-center font-bold text-white/80 tabular-nums">
-                    {cartCount > 0 ? formatPrice(cartSubtotal) : "$0"}
-                  </div>
-                  <div className="col-span-2 flex justify-end sm:col-span-1 sm:justify-center">
-                    <span className="inline-flex min-w-8 items-center justify-center rounded bg-volt px-1.5 py-0.5 font-mono text-xs font-extrabold text-arena tabular-nums">
-                      {score.points}
-                    </span>
-                  </div>
-                </button>
-              </div>
-            </div>
 
             {/* Action Triggers — 100% WhatsApp & Catalog (Zero Instagram / Zero Shipping) */}
             <div className="mt-6 flex flex-wrap items-center gap-2.5">
@@ -307,31 +250,31 @@ export function BioHero({
               </button>
             )}
 
-            {heroDampeners && (
+            {heroBag && (
               <button
                 type="button"
-                onClick={() => onOpenProduct(heroDampeners)}
+                onClick={() => onOpenProduct(heroBag)}
                 className="group flex cursor-pointer flex-col justify-between overflow-hidden rounded-xl border-2 border-white/15 bg-white p-3 text-left text-ink transition-all hover:border-volt"
               >
                 <div className="flex items-center justify-between">
                   <span className="rounded bg-volt px-1.5 py-0.5 font-mono text-[9px] font-extrabold uppercase tracking-wider text-arena">
-                    6 COLORES
+                    HEAD TOUR
                   </span>
                   <ArrowUpRight className="h-3.5 w-3.5 text-subtle transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink" />
                 </div>
                 <div className="my-2 aspect-square w-full overflow-hidden">
                   <img
-                    src={heroDampeners.image}
-                    alt={heroDampeners.name}
+                    src={heroBag.image}
+                    alt={heroBag.name}
                     className="h-full w-full object-contain p-1 transition-transform duration-300 group-hover:scale-105"
                   />
                 </div>
                 <div>
                   <p className="truncate font-display text-base font-extrabold uppercase leading-tight">
-                    Antivibrador HEAD
+                    Morral HEAD Tour
                   </p>
                   <p className="font-mono text-xs font-extrabold text-court tabular-nums">
-                    {formatPrice(heroDampeners.price)}
+                    {formatPrice(heroBag.price)}
                   </p>
                 </div>
               </button>

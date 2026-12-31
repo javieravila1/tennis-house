@@ -14,7 +14,7 @@ export const CATEGORIES: Category[] = [
   },
   { id: "protectores", label: "Protectores", shortLabel: "Protectores" },
   { id: "munequeras", label: "Muñequeras", shortLabel: "Muñequeras" },
-  { id: "forros", label: "Forros", shortLabel: "Forros" },
+  { id: "forros", label: "Bolsos & Forros", shortLabel: "Bolsos" },
 ];
 
 export const PRODUCTS: Product[] = [
@@ -495,6 +495,39 @@ export const PRODUCTS: Product[] = [
       { label: "Correa", value: "Bandolera ajustable" },
     ],
     tags: ["forro", "bolso", "funda", "raqueta", "salywee", "negro"],
+  },
+  {
+    id: "morral-head-tour-team",
+    slug: "morral-head-tour-team-backpack",
+    name: "Bolso Morral HEAD Tour Team",
+    category: "forros",
+    price: 227000,
+    shortDesc: "Compartimento para raqueta + accesorios · 33.5 × 51 × 25 cm",
+    description:
+      "Morral deportivo HEAD Tour Team Backpack diseñado para llevar tu raqueta en su compartimento acolchado trasero junto con ropa, pelotas, toalla y botella lateral en malla. Construcción resistente y ergonómica.",
+    image: img("morral-head-1.jpg"),
+    imageFit: "contain",
+    gallery: [img("morral-head-2.jpg"), img("morral-head-3.jpg")],
+    badge: "Nuevo",
+    inStock: true,
+    featured: true,
+    optionGroups: [],
+    specs: [
+      { label: "Marca", value: "HEAD" },
+      { label: "Medidas", value: "33.5 × 51 × 25 cm" },
+      { label: "Material", value: "80% Poliéster / 20% PU" },
+      { label: "Bolsillos", value: "Raqueta + principal + malla lateral" },
+    ],
+    tags: [
+      "bolso",
+      "morral",
+      "mochila",
+      "forro",
+      "head",
+      "tour team",
+      "backpack",
+      "raquetero",
+    ],
   },
 ];
 
