@@ -1,6 +1,11 @@
 node_modules
 dist
+.vercel
+*.tsbuildinfo
 .DS_Store
 *.local
 .env
 .env.*
+
+.vercel
+.env*
