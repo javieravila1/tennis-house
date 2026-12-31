@@ -484,71 +484,29 @@ export const PRODUCTS: Product[] = [
     tags: ["pelotas", "bolas", "penn", "championship", "tubo", "tenis"],
   },
 
-  // MUÑEQUERAS (2)
+  // MUÑEQUERAS (1 - Dato real)
   {
-    id: "wristbands-double",
-    slug: "munequeras-dobles-algodon-club",
-    name: "Muñequeras Dobles Algodón Club (Par)",
+    id: "munequeras-head",
+    slug: "munequeras-head-negras",
+    name: "Muñequeras Head Negras (Par)",
     category: "munequeras",
-    price: 45000,
-    shortDesc: "Algodón orgánico acanalado · 12 cm",
+    price: 22000,
+    shortDesc: "Par de muñequeras HEAD · Negro con logo bordado",
     description:
-      "Tejido de rizo denso de inspiración club clásico con franja sutil tejida en contraste. Absorben el sudor con suavidad y mantienen su elasticidad lavado tras lavado.",
-    image: img("wristbands.svg"),
-    badge: "Nuevo",
+      "Par de muñequeras HEAD en tejido de rizo negro de alta absorción con logo bordado en blanco. Comodidad y sujeción firme para mantener las manos secas en todo el partido.",
+    image: img("munequeras-head.jpg"),
+    imageFit: "contain",
+    badge: "Disponible",
     inStock: true,
     featured: true,
-    optionGroups: [
-      {
-        id: "color",
-        name: "Color",
-        type: "swatch",
-        choices: [
-          { id: "blanco-verde", label: "Blanco / Verde", hex: "#F3F2EE" },
-          { id: "verde", label: "Verde Cancha", hex: "#143B29" },
-          { id: "arcilla", label: "Arcilla", hex: "#C85A32" },
-          { id: "negro", label: "Negro Carbón", hex: "#1E201F" },
-        ],
-      },
-    ],
+    optionGroups: [],
     specs: [
+      { label: "Marca", value: "HEAD" },
       { label: "Presentación", value: "Par (2 muñequeras)" },
-      { label: "Largo", value: "12 cm (formato doble)" },
-      { label: "Composición", value: "82% algodón orgánico, 18% elastano" },
-      { label: "Cuidado", value: "Lavable en frío" },
+      { label: "Color", value: "Negro / Logo blanco" },
+      { label: "Material", value: "Tejido rizo absorbente" },
     ],
-    tags: ["munequeras", "algodon", "dobles", "sudor", "club"],
-  },
-  {
-    id: "wristbands-classic",
-    slug: "munequeras-clasicas-cortas",
-    name: "Muñequeras Clásicas Cortas (Par)",
-    category: "munequeras",
-    price: 35000,
-    shortDesc: "Perfil compacto y ligero · 7.5 cm",
-    description:
-      "Versión estilizada para quienes prefieren ligereza en la muñeca sin renunciar a una secada rápida entre puntos. Ajuste cómodo y costuras suaves.",
-    image: img("wristbands.svg"),
-    inStock: true,
-    optionGroups: [
-      {
-        id: "color",
-        name: "Color",
-        type: "swatch",
-        choices: [
-          { id: "blanco-verde", label: "Blanco / Verde", hex: "#F3F2EE" },
-          { id: "verde", label: "Verde Cancha", hex: "#143B29" },
-          { id: "negro", label: "Negro Carbón", hex: "#1E201F" },
-        ],
-      },
-    ],
-    specs: [
-      { label: "Presentación", value: "Par (2 muñequeras)" },
-      { label: "Largo", value: "7.5 cm (formato corto)" },
-      { label: "Composición", value: "Algodón peinado & spandex" },
-      { label: "Talla", value: "Única unisex" },
-    ],
-    tags: ["munequeras", "cortas", "clasicas", "ligeras"],
+    tags: ["munequeras", "head", "negro", "algodon", "sudor", "par"],
   },
 
   // FORROS (2)
