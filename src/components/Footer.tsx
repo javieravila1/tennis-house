@@ -16,7 +16,7 @@ export function Footer({ onSelectCategory, onOpenInfo }: FooterProps) {
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-9 sm:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <TennisHouseLogo size="md" showTagline inverted />
+            <TennisHouseLogo size="md" inverted />
             <p className="mt-4 max-w-sm text-xs leading-relaxed text-white/70">
               {STORE_CONFIG.tagline}. Arma tu bolso con raquetas, grips,
               antivibradores, pelotas Penn y accesorios reales, y cierra tu
@@ -67,7 +67,7 @@ export function Footer({ onSelectCategory, onOpenInfo }: FooterProps) {
 
           <div className="lg:col-span-3">
             <h3 className="font-mono text-[11px] font-extrabold uppercase tracking-[0.18em] text-volt">
-              // Cancha &amp; Soporte
+              // Ayuda &amp; Pedidos
             </h3>
             <ul className="mt-3.5 space-y-2.5 text-xs font-medium text-white/80">
               <li>
@@ -97,8 +97,8 @@ export function Footer({ onSelectCategory, onOpenInfo }: FooterProps) {
 
         <div className="mt-10 flex flex-col items-start justify-between gap-2 border-t border-white/15 pt-5 font-mono text-[11px] text-white/55 sm:flex-row sm:items-center">
           <p>
-            © {new Date().getFullYear()} {STORE_CONFIG.name.toUpperCase()}. PRO
-            SHOP DE TENIS.
+            © {new Date().getFullYear()} {STORE_CONFIG.name.toUpperCase()}.
+            EQUIPAMIENTO DE TENIS.
           </p>
           <p className="text-volt/85">PEDIDOS 100% VÍA WHATSAPP</p>
         </div>

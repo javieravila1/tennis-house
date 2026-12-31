@@ -375,14 +375,11 @@ export function App() {
         >
           <div className="mb-6 flex flex-col justify-between gap-2 border-b-2 border-ink/15 pb-4 sm:flex-row sm:items-end">
             <div>
-              <p className="font-mono text-[11px] font-extrabold uppercase tracking-[0.2em] text-court">
-                // ZONA DE EQUIPAMIENTO
-              </p>
-              <h2 className="mt-1 font-display text-4xl font-black uppercase italic leading-none tracking-wide text-ink sm:text-5xl">
+              <h2 className="font-display text-4xl font-black uppercase italic leading-none tracking-wide text-ink sm:text-5xl">
                 {showFavoritesOnly
                   ? "Tus Artículos Guardados"
                   : selectedCategory === "todos"
-                    ? "Catálogo Oficial de Cancha"
+                    ? "Catálogo"
                     : getCategoryLabel(selectedCategory)}
               </h2>
             </div>
@@ -411,7 +408,7 @@ export function App() {
                 <SearchX className="h-6 w-6" />
               </div>
               <h3 className="mt-4 font-display text-3xl font-black uppercase italic text-ink">
-                Sin resultados en cancha
+                Sin resultados
               </h3>
               <p className="mx-auto mt-1.5 max-w-sm text-xs leading-relaxed text-muted">
                 Prueba otra palabra o restablece los filtros para ver todos los

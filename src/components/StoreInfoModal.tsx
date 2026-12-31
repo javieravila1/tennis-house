@@ -80,7 +80,7 @@ export function StoreInfoModal({
         <div className="flex items-center justify-between border-b-2 border-volt/35 bg-arena px-5 py-4 text-white">
           <div>
             <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-volt">
-              TENNIS HOUSE // PRO SHOP
+              TENNIS HOUSE
             </p>
             <h2 className="font-display text-2xl font-black uppercase italic leading-none">
               Centro Técnico &amp; Pedidos
@@ -176,7 +176,7 @@ export function StoreInfoModal({
 
               <div className="rounded-xl border-2 border-ink/12 bg-concrete p-4">
                 <h3 className="font-mono text-[11px] font-extrabold uppercase tracking-wider text-ink">
-                  Referencia rápida de tensión en cancha
+                  Referencia rápida de tensión
                 </h3>
                 <div className="mt-2.5 grid grid-cols-2 gap-3 text-xs">
                   <div className="rounded-lg border border-ink/12 bg-surface p-3">

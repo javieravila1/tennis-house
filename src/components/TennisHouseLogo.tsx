@@ -99,7 +99,7 @@ export function TennisHouseLogo({
               inverted ? "text-volt/80" : "text-muted"
             }`}
           >
-            PRO SHOP // CANCHA &amp; GEAR
+            EQUIPAMIENTO DE TENIS
           </span>
         )}
       </div>

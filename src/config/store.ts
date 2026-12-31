@@ -6,8 +6,8 @@ import type { StoreConfig } from "../types/store";
  */
 export const STORE_CONFIG: StoreConfig = {
   name: "Tennis House",
-  tagline: "Pro Shop & Equipamiento de Tenis",
-  bio: "Raquetas, grips, antivibradores, pelotas Penn, muñequeras, protectores y forros listos para partido. Arma tu bolso de cancha y cierra tu pedido directo por WhatsApp.",
+  tagline: "Equipamiento de Tenis",
+  bio: "Raquetas, grips, antivibradores, pelotas Penn, muñequeras, protectores y forros listos para partido. Arma tu bolso y cierra tu pedido directo por WhatsApp.",
   whatsappNumber: "573053611201",
   whatsappDisplay: "Juan Carlos",
   schedule: "Atención directa por WhatsApp · Lun – Sáb",
