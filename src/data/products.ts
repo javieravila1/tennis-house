@@ -397,66 +397,29 @@ export const PRODUCTS: Product[] = [
     ],
   },
 
-  // PROTECTORES (2)
+  // PROTECTORES (1 - Dato real)
   {
-    id: "protector-tape-5m",
-    slug: "cinta-protectora-marco-5m",
-    name: "Cinta Protectora de Marco 5m",
+    id: "protector-cinta",
+    slug: "cinta-protectora-raqueta",
+    name: "Cinta Protectora de Raqueta",
     category: "protectores",
-    price: 42000,
-    shortDesc: "Rollo para ~12 raquetas · Sin residuo",
+    price: 12000,
+    shortDesc: "Protector de marco negro con diseño gráfico",
     description:
-      "Protege el bumper superior de tu raqueta contra raspones en arcilla y cancha dura. Polímero flexible ultra-ligero que no altera el balance de la cabeza y se retira sin dejar pegamento.",
-    image: img("protector-tape.svg"),
+      "Cinta protectora para el marco superior de la raqueta que previene raspones en arcilla y cancha dura sin alterar el balance. Acabado negro mate con diseño gráfico blanco y adhesivo firme de retiro limpio.",
+    image: img("protector-cinta.jpg"),
+    imageFit: "contain",
+    badge: "Disponible",
     inStock: true,
-    optionGroups: [
-      {
-        id: "acabado",
-        name: "Acabado",
-        type: "pill",
-        choices: [
-          { id: "negro", label: "Negro Mate" },
-          { id: "transparente", label: "Transparente" },
-        ],
-      },
-    ],
+    featured: true,
+    optionGroups: [],
     specs: [
-      { label: "Longitud", value: "5 metros" },
-      { label: "Ancho", value: "25 mm" },
-      { label: "Rendimiento", value: "10 a 12 raquetas" },
-      { label: "Adhesivo", value: "Limpio, sin residuos" },
+      { label: "Uso", value: "Protección de marco / bumper" },
+      { label: "Acabado", value: "Negro mate con diseño blanco" },
+      { label: "Adhesivo", value: "Firme, sin residuos" },
+      { label: "Compatibilidad", value: "Todas las raquetas" },
     ],
-    tags: ["protector", "cinta", "marco", "bumper", "raqueta"],
-  },
-  {
-    id: "protector-strips-3",
-    slug: "tiras-protectoras-precortadas-x3",
-    name: "Tiras Protectoras Pre-Cortadas (x3)",
-    category: "protectores",
-    price: 28000,
-    shortDesc: "Aplicación rápida · 3 tiras listas",
-    description:
-      "Formato práctico para llevar siempre en tu raquetero. Cada tira viene medida para cubrir el arco superior de aros de 98 a 105 in², con acabado mate discreto.",
-    image: img("protector-tape.svg"),
-    inStock: true,
-    optionGroups: [
-      {
-        id: "acabado",
-        name: "Color",
-        type: "swatch",
-        choices: [
-          { id: "negro", label: "Negro Mate", hex: "#1E201F" },
-          { id: "blanco", label: "Blanco Tiza", hex: "#F3F2EE" },
-        ],
-      },
-    ],
-    specs: [
-      { label: "Presentación", value: "3 tiras pre-cortadas" },
-      { label: "Largo por tira", value: "42 cm" },
-      { label: "Ancho", value: "24 mm" },
-      { label: "Compatibilidad", value: "Aros 98 – 105 in²" },
-    ],
-    tags: ["protector", "tiras", "precortadas", "marco"],
+    tags: ["protector", "cinta", "marco", "raqueta", "negro", "head guard"],
   },
 
   // PELOTAS (1 - Dato real)
@@ -509,70 +472,29 @@ export const PRODUCTS: Product[] = [
     tags: ["munequeras", "head", "negro", "algodon", "sudor", "par"],
   },
 
-  // FORROS (2)
+  // FORROS (1 - Dato real)
   {
-    id: "cover-single-thermal",
-    slug: "forro-individual-termico-minimal",
-    name: "Forro Individual Térmico Minimal",
+    id: "forro-salywee",
+    slug: "bolso-forro-raqueta-salywee",
+    name: "Bolso de Raqueta Salywee",
     category: "forros",
-    price: 120000,
-    shortDesc: "Lona estructurada · Interior térmico",
+    price: 28000,
+    shortDesc: "Forro individual negro con cierre y correa ajustable",
     description:
-      "Funda para una raqueta confeccionada en lona gruesa tono marfil con ribete verde cancha. Su forro interior acolchado y térmico protege las cuerdas de cambios de temperatura y golpes diarios.",
-    image: img("racket-cover.svg"),
-    badge: "Destacado",
+      "Forro individual SALYWEE en color negro con logo blanco. Cuenta con cierre completo, protección acolchada contra golpes y rayones, y correa ajustable tipo bandolera para llevar tu raqueta cómodamente.",
+    image: img("forro-salywee.jpg"),
+    imageFit: "contain",
+    badge: "Disponible",
     inStock: true,
     featured: true,
-    optionGroups: [
-      {
-        id: "color",
-        name: "Color",
-        type: "swatch",
-        choices: [
-          { id: "marfil-verde", label: "Marfil / Verde", hex: "#EDE8DF" },
-          { id: "verde", label: "Verde Cancha", hex: "#143B29" },
-        ],
-      },
-    ],
+    optionGroups: [],
     specs: [
-      { label: "Capacidad", value: "1 raqueta (hasta 105 in²)" },
-      { label: "Interior", value: "Acolchado térmico protector" },
-      { label: "Exterior", value: "Lona repelente al agua" },
-      { label: "Correa", value: "Bandolera desmontable" },
+      { label: "Marca", value: "SALYWEE" },
+      { label: "Capacidad", value: "1 raqueta" },
+      { label: "Color", value: "Negro / Logo blanco" },
+      { label: "Correa", value: "Bandolera ajustable" },
     ],
-    tags: ["forro", "funda", "termico", "individual", "raqueta"],
-  },
-  {
-    id: "cover-bag-6",
-    slug: "forro-raquetero-club-6",
-    name: "Forro Raquetero Club (6 Raquetas)",
-    category: "forros",
-    price: 340000,
-    shortDesc: "Dos compartimentos + bolsillo calzado",
-    description:
-      "Bolso raquetero de estética club atemporal en verde bosque y arena. Incluye compartimento térmico para raquetas, bolsillo ventilado independiente para zapatillas y espacio para grips y pelotas.",
-    image: img("racket-bag.svg"),
-    badge: "Destacado",
-    inStock: true,
-    featured: true,
-    optionGroups: [
-      {
-        id: "color",
-        name: "Color",
-        type: "swatch",
-        choices: [
-          { id: "verde-arena", label: "Verde / Arena", hex: "#143B29" },
-          { id: "negro-arena", label: "Carbón / Arena", hex: "#232624" },
-        ],
-      },
-    ],
-    specs: [
-      { label: "Capacidad", value: "Hasta 6 raquetas" },
-      { label: "Compartimentos", value: "2 principales (1 térmico)" },
-      { label: "Extra", value: "Bolsillo ventilado calzado" },
-      { label: "Dimensiones", value: "75 × 28 × 32 cm" },
-    ],
-    tags: ["forro", "raquetero", "bolso", "club", "6 raquetas"],
+    tags: ["forro", "bolso", "funda", "raqueta", "salywee", "negro"],
   },
 ];
 
