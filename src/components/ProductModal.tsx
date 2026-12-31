@@ -156,7 +156,7 @@ export function ProductModal({
       onClick={onClose}
     >
       <div
-        className="animate-sheet-responsive relative flex max-h-[88dvh] w-full max-w-4xl flex-col overflow-hidden rounded-t-2xl border-2 border-arena bg-surface shadow-2xl sm:rounded-2xl md:h-[82dvh] md:max-h-[700px]"
+        className="animate-sheet-responsive relative flex max-h-[90dvh] w-full max-w-4xl flex-col overflow-hidden rounded-t-2xl border-2 border-arena bg-surface shadow-2xl sm:rounded-2xl md:h-[82dvh] md:max-h-[700px]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Floating Controls */}
@@ -164,7 +164,7 @@ export function ProductModal({
           <button
             type="button"
             onClick={() => onShareProduct(product)}
-            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border-2 border-ink/15 bg-white/95 text-ink shadow-xs transition-colors hover:border-ink"
+            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border-2 border-ink/15 bg-white/95 text-ink shadow-sm transition-colors hover:border-ink"
             aria-label="Copiar enlace del producto"
             title="Compartir producto"
           >
@@ -173,7 +173,7 @@ export function ProductModal({
           <button
             type="button"
             onClick={() => onToggleFavorite(product.id)}
-            className={`flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border-2 bg-white/95 shadow-xs transition-colors ${
+            className={`flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border-2 bg-white/95 shadow-sm transition-colors ${
               isFavorite
                 ? "border-clay bg-clay text-white"
                 : "border-ink/15 text-ink hover:border-ink"
@@ -185,7 +185,7 @@ export function ProductModal({
           <button
             type="button"
             onClick={onClose}
-            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border-2 border-arena bg-arena text-volt shadow-xs transition-colors hover:bg-court"
+            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border-2 border-arena bg-arena text-volt shadow-sm transition-colors hover:bg-court"
             aria-label="Cerrar ficha"
           >
             <X className="h-4 w-4 stroke-[2.5]" />
@@ -194,85 +194,84 @@ export function ProductModal({
 
         {/* Unified Mobile Scroll / Desktop 2-Column Split */}
         <div className="flex min-h-0 flex-1 flex-col overflow-y-auto md:grid md:grid-cols-12 md:grid-rows-1 md:overflow-hidden">
-          {/* Image Stage + Dedicated Thumbnail Strip (never crops photos) */}
-          <div className="flex shrink-0 flex-col border-b-2 border-ink/10 md:col-span-6 md:h-full md:min-h-0 md:border-b-0 md:border-r-2">
-            <div
-              className={`relative flex h-[38dvh] max-h-[340px] min-h-[245px] w-full items-center justify-center overflow-hidden md:h-auto md:max-h-none md:min-h-0 md:flex-1 ${
-                isContain
-                  ? "bg-white px-5 pb-4 pt-14 md:p-8"
-                  : "bg-arena px-3 pb-3 pt-13 md:p-5"
-              }`}
-            >
-              {!isContain && (
+          {/* Left Column: Edge-to-Edge Full Photo (no blur, no sidebars, no cropping) */}
+          <div className="flex shrink-0 flex-col border-b border-ink/10 bg-white md:col-span-6 md:h-full md:min-h-0 md:border-b-0 md:border-r-2">
+            {isContain ? (
+              <div className="relative flex aspect-[4/3] w-full items-center justify-center bg-white px-6 pb-4 pt-13 sm:aspect-square md:aspect-auto md:min-h-0 md:flex-1 md:p-8">
                 <img
                   src={activeImage.src}
-                  alt=""
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-40 blur-xl"
+                  alt={product.name}
+                  className="h-full w-full object-contain"
                 />
-              )}
-
-              <img
-                src={activeImage.src}
-                alt={product.name}
-                className={`relative z-10 h-full w-full object-contain ${
-                  isContain ? "" : "drop-shadow-xl"
-                }`}
-              />
-
-              {product.badge && (
-                <span className="absolute left-3.5 top-3.5 z-20 rounded bg-arena px-2.5 py-1 font-mono text-[10px] font-extrabold uppercase tracking-wider text-volt shadow-xs">
-                  {product.badge}
-                </span>
-              )}
-            </div>
+                {product.badge && (
+                  <span className="absolute left-3.5 top-3.5 z-20 rounded bg-arena px-2.5 py-1 font-mono text-[10px] font-extrabold uppercase tracking-wider text-volt shadow-xs">
+                    {product.badge}
+                  </span>
+                )}
+              </div>
+            ) : (
+              <div className="relative w-full bg-studio md:min-h-0 md:flex-1 md:overflow-hidden">
+                <img
+                  src={activeImage.src}
+                  alt={product.name}
+                  className="block h-auto w-full md:h-full md:object-cover"
+                />
+                {product.badge && (
+                  <span className="absolute left-3.5 top-3.5 z-20 rounded bg-arena px-2.5 py-1 font-mono text-[10px] font-extrabold uppercase tracking-wider text-volt shadow-xs">
+                    {product.badge}
+                  </span>
+                )}
+              </div>
+            )}
 
             {galleryImages.length > 1 && (
-              <div className="no-scrollbar flex shrink-0 items-center justify-start gap-2 overflow-x-auto border-t border-ink/10 bg-[#F5F7F4] px-3.5 py-2.5 sm:justify-center">
-                {galleryImages.map((imgItem) => {
-                  const isActive = activeImage.src === imgItem.src;
-                  return (
-                    <button
-                      key={imgItem.id}
-                      type="button"
-                      onClick={() => {
-                        setPreviewImage({
-                          src: imgItem.src,
-                          fit: imgItem.fit,
-                        });
-                        if (imgItem.groupId && imgItem.choiceId) {
-                          setSelectedOptions((prev) => ({
-                            ...prev,
-                            [imgItem.groupId!]: imgItem.choiceId!,
-                          }));
-                        }
-                      }}
-                      title={imgItem.label}
-                      aria-label={imgItem.label}
-                      aria-pressed={isActive}
-                      className={`h-12 w-12 shrink-0 cursor-pointer overflow-hidden rounded-lg border-2 bg-white transition-all ${
-                        isActive
-                          ? "border-arena ring-2 ring-volt"
-                          : "border-ink/20 opacity-80 hover:opacity-100"
-                      }`}
-                    >
-                      <img
-                        src={imgItem.src}
-                        alt={imgItem.label}
-                        className={`h-full w-full ${
-                          imgItem.fit === "contain"
-                            ? "object-contain p-1"
-                            : "object-cover"
+              <div className="no-scrollbar shrink-0 overflow-x-auto border-t border-ink/10 bg-white px-4 py-2.5">
+                <div className="mx-auto flex w-max items-center gap-2.5">
+                  {galleryImages.map((imgItem) => {
+                    const isActive = activeImage.src === imgItem.src;
+                    return (
+                      <button
+                        key={imgItem.id}
+                        type="button"
+                        onClick={() => {
+                          setPreviewImage({
+                            src: imgItem.src,
+                            fit: imgItem.fit,
+                          });
+                          if (imgItem.groupId && imgItem.choiceId) {
+                            setSelectedOptions((prev) => ({
+                              ...prev,
+                              [imgItem.groupId!]: imgItem.choiceId!,
+                            }));
+                          }
+                        }}
+                        title={imgItem.label}
+                        aria-label={imgItem.label}
+                        aria-pressed={isActive}
+                        className={`h-12 w-12 shrink-0 cursor-pointer overflow-hidden rounded-xl border-2 bg-white transition-all ${
+                          isActive
+                            ? "border-arena ring-2 ring-volt"
+                            : "border-ink/15 opacity-75 hover:opacity-100"
                         }`}
-                      />
-                    </button>
-                  );
-                })}
+                      >
+                        <img
+                          src={imgItem.src}
+                          alt={imgItem.label}
+                          className={`h-full w-full ${
+                            imgItem.fit === "contain"
+                              ? "object-contain p-1"
+                              : "object-cover"
+                          }`}
+                        />
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             )}
           </div>
 
-          {/* Technical Specs & Variant Picker Column */}
+          {/* Right Column: Info + Single-Line Sticky Bottom Actions */}
           <div className="flex flex-1 flex-col md:col-span-6 md:h-full md:min-h-0 md:overflow-hidden">
             <div className="flex-1 space-y-5 p-5 sm:p-6 md:overflow-y-auto">
               <div className="md:pr-32">
@@ -444,25 +443,25 @@ export function ProductModal({
               )}
             </div>
 
-            {/* Sticky Bottom Actions */}
-            <div className="pb-safe sticky bottom-0 z-20 shrink-0 space-y-2 border-t-2 border-ink/10 bg-surface p-4 sm:p-5">
-              <div className="flex items-center gap-2.5">
-                <div className="inline-flex h-12 items-center rounded-lg border-2 border-ink/20 bg-concrete">
+            {/* Sticky Bottom Actions (Single-Line CTA on Mobile) */}
+            <div className="pb-safe sticky bottom-0 z-20 shrink-0 space-y-2 border-t-2 border-ink/10 bg-surface p-3.5 sm:p-5">
+              <div className="flex items-center gap-2">
+                <div className="inline-flex h-12 shrink-0 items-center rounded-lg border-2 border-ink/20 bg-concrete">
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                    className="flex h-full w-10 cursor-pointer items-center justify-center text-ink transition-colors hover:text-court"
+                    className="flex h-full w-9 cursor-pointer items-center justify-center text-ink transition-colors hover:text-court sm:w-10"
                     aria-label="Disminuir cantidad"
                   >
                     <Minus className="h-4 w-4 stroke-[2.5]" />
                   </button>
-                  <span className="min-w-7 text-center font-mono text-sm font-extrabold tabular-nums">
+                  <span className="min-w-6 text-center font-mono text-sm font-extrabold tabular-nums">
                     {quantity}
                   </span>
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => q + 1)}
-                    className="flex h-full w-10 cursor-pointer items-center justify-center text-ink transition-colors hover:text-court"
+                    className="flex h-full w-9 cursor-pointer items-center justify-center text-ink transition-colors hover:text-court sm:w-10"
                     aria-label="Aumentar cantidad"
                   >
                     <Plus className="h-4 w-4 stroke-[2.5]" />
@@ -472,7 +471,7 @@ export function ProductModal({
                 <button
                   type="button"
                   onClick={handleConfirmAdd}
-                  className="flex h-12 flex-1 cursor-pointer items-center justify-center gap-2.5 rounded-lg bg-volt px-5 font-display text-lg font-black uppercase tracking-wider text-arena transition-all hover:bg-volt-hover"
+                  className="flex h-12 min-w-0 flex-1 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-volt px-3 font-display text-base font-black uppercase tracking-wider text-arena transition-all hover:bg-volt-hover sm:gap-2.5 sm:px-5 sm:text-lg"
                 >
                   <span>Sumar al bolso</span>
                   <span className="rounded bg-arena px-2 py-0.5 font-mono text-xs font-extrabold text-volt tabular-nums">
@@ -485,9 +484,9 @@ export function ProductModal({
                 href={inquiryUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-10 w-full items-center justify-center gap-2 rounded-lg border-2 border-ink/15 bg-concrete font-mono text-xs font-bold uppercase tracking-wider text-ink transition-colors hover:border-arena hover:bg-arena hover:text-volt"
+                className="flex h-10 w-full items-center justify-center gap-2 rounded-lg border-2 border-ink/15 bg-concrete font-mono text-[11px] font-bold uppercase tracking-wider text-ink transition-colors hover:border-arena hover:bg-arena hover:text-volt sm:text-xs"
               >
-                <MessageCircle className="h-3.5 w-3.5" />
+                <MessageCircle className="h-3.5 w-3.5 shrink-0" />
                 <span>Preguntar directo por WhatsApp</span>
               </a>
             </div>
