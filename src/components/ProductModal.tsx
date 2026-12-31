@@ -1,5 +1,7 @@
 import {
   Check,
+  ChevronLeft,
+  ChevronRight,
   Heart,
   MessageCircle,
   Minus,
@@ -7,7 +9,7 @@ import {
   Share2,
   X,
 } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { STORE_CONFIG } from "../config/store";
 import { getCategoryLabel } from "../data/products";
 import type { Product } from "../types/store";
@@ -44,10 +46,12 @@ export function ProductModal({
     Record<string, string>
   >({});
   const [quantity, setQuantity] = useState(1);
-  const [previewImage, setPreviewImage] = useState<{
-    src: string;
-    fit: "cover" | "contain";
-  } | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const carouselRef = useRef<HTMLDivElement | null>(null);
+  const thumbRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const programmaticScrollRef = useRef(false);
+  const programmaticTimerRef = useRef<number | null>(null);
 
   const galleryImages = useMemo(() => {
     if (!product) return [];
@@ -102,13 +106,16 @@ export function ProductModal({
     if (product) {
       setSelectedOptions(getDefaultOptions(product));
       setQuantity(1);
-      setPreviewImage({
-        src: product.image,
-        fit: product.imageFit ?? "cover",
-      });
-    } else {
-      setPreviewImage(null);
+      setActiveIndex(0);
+      if (carouselRef.current) {
+        carouselRef.current.scrollLeft = 0;
+      }
     }
+    return () => {
+      if (programmaticTimerRef.current !== null) {
+        window.clearTimeout(programmaticTimerRef.current);
+      }
+    };
   }, [product]);
 
   useEffect(() => {
@@ -125,6 +132,67 @@ export function ProductModal({
     };
   }, [product, onClose]);
 
+  useEffect(() => {
+    const btn = thumbRefs.current[activeIndex];
+    if (btn) {
+      btn.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest",
+        inline: "center",
+      });
+    }
+  }, [activeIndex]);
+
+  const scrollToSlide = useCallback(
+    (index: number, syncOption = true) => {
+      const clamped = Math.max(0, Math.min(index, galleryImages.length - 1));
+      setActiveIndex(clamped);
+
+      const target = galleryImages[clamped];
+      if (syncOption && target?.groupId && target?.choiceId) {
+        setSelectedOptions((prev) => ({
+          ...prev,
+          [target.groupId!]: target.choiceId!,
+        }));
+      }
+
+      const track = carouselRef.current;
+      if (!track) return;
+
+      programmaticScrollRef.current = true;
+      if (programmaticTimerRef.current !== null) {
+        window.clearTimeout(programmaticTimerRef.current);
+      }
+      track.scrollTo({
+        left: clamped * track.clientWidth,
+        behavior: "smooth",
+      });
+      programmaticTimerRef.current = window.setTimeout(() => {
+        programmaticScrollRef.current = false;
+        programmaticTimerRef.current = null;
+      }, 420);
+    },
+    [galleryImages],
+  );
+
+  const handleCarouselScroll = useCallback(() => {
+    const track = carouselRef.current;
+    if (!track || track.clientWidth === 0) return;
+    const idx = Math.round(track.scrollLeft / track.clientWidth);
+    if (idx >= 0 && idx < galleryImages.length && idx !== activeIndex) {
+      setActiveIndex(idx);
+      if (!programmaticScrollRef.current) {
+        const slide = galleryImages[idx];
+        if (slide?.groupId && slide?.choiceId) {
+          setSelectedOptions((prev) => ({
+            ...prev,
+            [slide.groupId!]: slide.choiceId!,
+          }));
+        }
+      }
+    }
+  }, [activeIndex, galleryImages]);
+
   if (!product) return null;
 
   const unitPrice = calculateUnitPrice(product, selectedOptions);
@@ -135,12 +203,6 @@ export function ProductModal({
     product,
     optionsLabel,
   );
-
-  const activeImage = previewImage ?? {
-    src: product.image,
-    fit: product.imageFit ?? "cover",
-  };
-  const isContain = activeImage.fit === "contain";
 
   const handleConfirmAdd = () => {
     onAddToCart(product, selectedOptions, quantity);
@@ -194,57 +256,99 @@ export function ProductModal({
 
         {/* Unified Mobile Scroll / Desktop 2-Column Split */}
         <div className="flex min-h-0 flex-1 flex-col overflow-y-auto md:grid md:grid-cols-12 md:grid-rows-1 md:overflow-hidden">
-          {/* Left Column: Edge-to-Edge Full Photo (no blur, no sidebars, no cropping) */}
+          {/* Left Column: Native Touch-Swipe Image Carousel */}
           <div className="flex shrink-0 flex-col border-b border-ink/10 bg-white md:col-span-6 md:h-full md:min-h-0 md:border-b-0 md:border-r-2">
-            {isContain ? (
-              <div className="relative flex aspect-[4/3] w-full items-center justify-center bg-white px-6 pb-4 pt-13 sm:aspect-square md:aspect-auto md:min-h-0 md:flex-1 md:p-8">
-                <img
-                  src={activeImage.src}
-                  alt={product.name}
-                  className="h-full w-full object-contain"
-                />
-                {product.badge && (
-                  <span className="absolute left-3.5 top-3.5 z-20 rounded bg-arena px-2.5 py-1 font-mono text-[10px] font-extrabold uppercase tracking-wider text-volt shadow-xs">
-                    {product.badge}
-                  </span>
-                )}
+            <div className="relative w-full md:flex md:min-h-0 md:flex-1 md:flex-col">
+              {/* Swipeable Snap Track */}
+              <div
+                ref={carouselRef}
+                onScroll={handleCarouselScroll}
+                className="no-scrollbar flex w-full snap-x snap-mandatory overflow-x-auto md:h-full md:min-h-0 md:flex-1"
+              >
+                {galleryImages.map((slide) => {
+                  const slideContain = slide.fit === "contain";
+                  return (
+                    <div
+                      key={slide.id}
+                      className="w-full shrink-0 snap-center snap-always md:h-full"
+                    >
+                      {slideContain ? (
+                        <div className="flex aspect-[4/3] h-full w-full items-center justify-center bg-white px-6 pb-4 pt-13 sm:aspect-square md:aspect-auto md:p-8">
+                          <img
+                            src={slide.src}
+                            alt={`${product.name} — ${slide.label}`}
+                            draggable={false}
+                            className="h-full w-full select-none object-contain"
+                          />
+                        </div>
+                      ) : (
+                        <div className="w-full bg-studio md:h-full md:overflow-hidden">
+                          <img
+                            src={slide.src}
+                            alt={`${product.name} — ${slide.label}`}
+                            draggable={false}
+                            className="block h-auto w-full select-none md:h-full md:object-cover"
+                          />
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
-            ) : (
-              <div className="relative w-full bg-studio md:min-h-0 md:flex-1 md:overflow-hidden">
-                <img
-                  src={activeImage.src}
-                  alt={product.name}
-                  className="block h-auto w-full md:h-full md:object-cover"
-                />
-                {product.badge && (
-                  <span className="absolute left-3.5 top-3.5 z-20 rounded bg-arena px-2.5 py-1 font-mono text-[10px] font-extrabold uppercase tracking-wider text-volt shadow-xs">
-                    {product.badge}
-                  </span>
-                )}
-              </div>
-            )}
 
+              {/* Top-left Product Badge */}
+              {product.badge && (
+                <span className="pointer-events-none absolute left-3.5 top-3.5 z-20 rounded bg-arena px-2.5 py-1 font-mono text-[10px] font-extrabold uppercase tracking-wider text-volt shadow-xs">
+                  {product.badge}
+                </span>
+              )}
+
+              {/* Slide Counter Pill + Desktop Arrows when multiple photos */}
+              {galleryImages.length > 1 && (
+                <>
+                  <span className="pointer-events-none absolute bottom-3 right-3 z-20 rounded-md bg-arena/85 px-2.5 py-1 font-mono text-[10px] font-extrabold tracking-wider text-volt shadow-sm backdrop-blur-xs tabular-nums">
+                    {activeIndex + 1} / {galleryImages.length}
+                  </span>
+
+                  {activeIndex > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => scrollToSlide(activeIndex - 1)}
+                      aria-label="Foto anterior"
+                      className="absolute left-3 top-1/2 z-20 hidden h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-2 border-arena bg-white/95 text-arena shadow-md transition-transform hover:scale-105 md:flex"
+                    >
+                      <ChevronLeft className="h-4 w-4 stroke-[2.5]" />
+                    </button>
+                  )}
+
+                  {activeIndex < galleryImages.length - 1 && (
+                    <button
+                      type="button"
+                      onClick={() => scrollToSlide(activeIndex + 1)}
+                      aria-label="Siguiente foto"
+                      className="absolute right-3 top-1/2 z-20 hidden h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-2 border-arena bg-white/95 text-arena shadow-md transition-transform hover:scale-105 md:flex"
+                    >
+                      <ChevronRight className="h-4 w-4 stroke-[2.5]" />
+                    </button>
+                  )}
+                </>
+              )}
+            </div>
+
+            {/* Thumbnail Strip */}
             {galleryImages.length > 1 && (
               <div className="no-scrollbar shrink-0 overflow-x-auto border-t border-ink/10 bg-white px-4 py-2.5">
                 <div className="mx-auto flex w-max items-center gap-2.5">
-                  {galleryImages.map((imgItem) => {
-                    const isActive = activeImage.src === imgItem.src;
+                  {galleryImages.map((imgItem, idx) => {
+                    const isActive = activeIndex === idx;
                     return (
                       <button
                         key={imgItem.id}
-                        type="button"
-                        onClick={() => {
-                          setPreviewImage({
-                            src: imgItem.src,
-                            fit: imgItem.fit,
-                          });
-                          if (imgItem.groupId && imgItem.choiceId) {
-                            setSelectedOptions((prev) => ({
-                              ...prev,
-                              [imgItem.groupId!]: imgItem.choiceId!,
-                            }));
-                          }
+                        ref={(el) => {
+                          thumbRefs.current[idx] = el;
                         }}
+                        type="button"
+                        onClick={() => scrollToSlide(idx)}
                         title={imgItem.label}
                         aria-label={imgItem.label}
                         aria-pressed={isActive}
@@ -342,13 +446,12 @@ export function ProductModal({
                                       [group.id]: choice.id,
                                     }));
                                     if (choice.image) {
-                                      setPreviewImage({
-                                        src: choice.image,
-                                        fit:
-                                          choice.imageFit ??
-                                          product.imageFit ??
-                                          "cover",
-                                      });
+                                      const slideIdx = galleryImages.findIndex(
+                                        (g) => g.src === choice.image,
+                                      );
+                                      if (slideIdx !== -1) {
+                                        scrollToSlide(slideIdx, false);
+                                      }
                                     }
                                   }}
                                   title={choice.label}
@@ -385,13 +488,12 @@ export function ProductModal({
                                       [group.id]: choice.id,
                                     }));
                                     if (choice.image) {
-                                      setPreviewImage({
-                                        src: choice.image,
-                                        fit:
-                                          choice.imageFit ??
-                                          product.imageFit ??
-                                          "cover",
-                                      });
+                                      const slideIdx = galleryImages.findIndex(
+                                        (g) => g.src === choice.image,
+                                      );
+                                      if (slideIdx !== -1) {
+                                        scrollToSlide(slideIdx, false);
+                                      }
                                     }
                                   }}
                                   aria-pressed={active}
