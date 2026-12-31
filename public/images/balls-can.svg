@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <radialGradient id="studioBg" cx="46%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#FAF9F6"/>
+      <stop offset="56%" stop-color="#F3F1EC"/>
+      <stop offset="100%" stop-color="#E6E1D9"/>
+    </radialGradient>
+    <filter id="shadowBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="20"/>
+    </filter>
+    <filter id="shadowSm" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <linearGradient id="canMetal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#CFCBC3"/>
+      <stop offset="22%" stop-color="#ECE9E2"/>
+      <stop offset="48%" stop-color="#FAF9F6"/>
+      <stop offset="76%" stop-color="#DAD5CB"/>
+      <stop offset="100%" stop-color="#B8B3A9"/>
+    </linearGradient>
+    <linearGradient id="canLid" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F4F2ED"/>
+      <stop offset="55%" stop-color="#DFDBD2"/>
+      <stop offset="100%" stop-color="#C2BDB3"/>
+    </linearGradient>
+    <radialGradient id="ballGrad" cx="34%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#EBF77A"/>
+      <stop offset="45%" stop-color="#D4E83E"/>
+      <stop offset="82%" stop-color="#B5CA2A"/>
+      <stop offset="100%" stop-color="#90A41C"/>
+    </radialGradient>
+    <clipPath id="ballClip1"><circle cx="466" cy="702" r="88"/></clipPath>
+    <clipPath id="ballClip2"><circle cx="598" cy="660" r="82"/></clipPath>
+    <clipPath id="ballClip3"><circle cx="552" cy="542" r="76"/></clipPath>
+  </defs>
+
+  <rect width="800" height="1000" fill="url(#studioBg)"/>
+
+  <!-- Ambient Floor Shadows -->
+  <ellipse cx="395" cy="788" rx="285" ry="42" fill="#1C1E1C" opacity="0.11" filter="url(#shadowBlur)"/>
+
+  <!-- Back Open Lid leaning softly -->
+  <g transform="translate(154 684) rotate(-8)">
+    <ellipse cx="70" cy="40" rx="68" ry="22" fill="#181A19" opacity="0.1" filter="url(#shadowSm)"/>
+    <ellipse cx="70" cy="18" rx="70" ry="22" fill="url(#canLid)" stroke="#C6C0B6" stroke-width="1.5"/>
+    <ellipse cx="70" cy="18" rx="54" ry="15" fill="none" stroke="#B7B1A7" stroke-width="1.2"/>
+  </g>
+
+  <!-- Brushed Silver & Ivory Pressurized Canister -->
+  <g transform="translate(202 220)">
+    <ellipse cx="114" cy="546" rx="116" ry="30" fill="#1E201F" opacity="0.12" filter="url(#shadowSm)"/>
+    <!-- Can Cylinder -->
+    <path d="M12 40 L12 522 C12 544 58 560 112 560 C166 560 212 544 212 522 L212 40 Z" fill="url(#canMetal)" stroke="#CBC6BC" stroke-width="1"/>
+    <!-- Minimalist Deep Forest Green Band -->
+    <path d="M12 292 C12 312 58 326 112 326 C166 326 212 312 212 292 L212 372 C212 392 166 406 112 406 C58 406 12 392 12 372 Z" fill="#143B29"/>
+    <!-- Subtle Volt Accent Line -->
+    <path d="M12 284 C12 304 58 318 112 318 C166 318 212 304 212 284 L212 292 C212 312 166 326 112 326 C58 326 12 312 12 292 Z" fill="#CFE83B" opacity="0.9"/>
+    <!-- Vertical Specular Reflection -->
+    <rect x="48" y="64" width="24" height="456" rx="12" fill="#FFFFFF" opacity="0.42"/>
+    <!-- Metallic Bottom Rim -->
+    <path d="M10 512 C10 534 56 550 112 550 C168 550 214 534 214 512 L214 524 C214 546 168 562 112 562 C56 562 10 546 10 524 Z" fill="#B5AFA4"/>
+    <!-- Open Top Metal Rim -->
+    <ellipse cx="112" cy="40" rx="102" ry="30" fill="#B7B2A8" stroke="#9F9A90" stroke-width="1.5"/>
+    <ellipse cx="112" cy="40" rx="88" ry="23" fill="#464A47"/>
+    <ellipse cx="112" cy="45" rx="82" ry="18" fill="#2A2E2C"/>
+  </g>
+
+  <!-- Tennis Ball 3 (Back Top Right, stacked/leaning) -->
+  <g>
+    <ellipse cx="556" cy="616" rx="68" ry="22" fill="#2C3014" opacity="0.16" filter="url(#shadowSm)"/>
+    <circle cx="552" cy="542" r="76" fill="url(#ballGrad)"/>
+    <g clip-path="url(#ballClip3)" fill="none" stroke="#FAF9F2" stroke-width="8" stroke-linecap="round" opacity="0.94">
+      <path d="M474 504 C526 522 526 562 474 584"/>
+      <path d="M628 504 C576 522 576 562 628 584"/>
+    </g>
+    <ellipse cx="526" cy="510" rx="28" ry="16" transform="rotate(-24 526 510)" fill="#FFFFFF" opacity="0.22"/>
+  </g>
+
+  <!-- Tennis Ball 2 (Right Front) -->
+  <g>
+    <ellipse cx="604" cy="744" rx="76" ry="22" fill="#2C3014" opacity="0.18" filter="url(#shadowSm)"/>
+    <circle cx="598" cy="660" r="82" fill="url(#ballGrad)"/>
+    <g clip-path="url(#ballClip2)" fill="none" stroke="#FAF9F2" stroke-width="8.5" stroke-linecap="round" opacity="0.94">
+      <path d="M518 626 C572 644 580 698 542 746"/>
+      <path d="M642 578 C606 626 624 676 684 692"/>
+    </g>
+    <ellipse cx="568" cy="624" rx="30" ry="16" transform="rotate(-26 568 624)" fill="#FFFFFF" opacity="0.22"/>
+  </g>
+
+  <!-- Tennis Ball 1 (Hero Foreground Ball) -->
+  <g>
+    <ellipse cx="472" cy="792" rx="84" ry="24" fill="#2C3014" opacity="0.2" filter="url(#shadowSm)"/>
+    <circle cx="466" cy="702" r="88" fill="url(#ballGrad)"/>
+    <g clip-path="url(#ballClip1)" fill="none" stroke="#FAF9F2" stroke-width="9" stroke-linecap="round" opacity="0.95">
+      <path d="M376 676 C434 654 468 704 452 794"/>
+      <path d="M548 648 C496 672 490 732 552 758"/>
+    </g>
+    <ellipse cx="432" cy="664" rx="34" ry="18" transform="rotate(-24 432 664)" fill="#FFFFFF" opacity="0.24"/>
+  </g>
+</svg>

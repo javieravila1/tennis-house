@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <radialGradient id="studioBg" cx="46%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#FAF9F6"/>
+      <stop offset="56%" stop-color="#F3F1EC"/>
+      <stop offset="100%" stop-color="#E6E1D9"/>
+    </radialGradient>
+    <filter id="shadowBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="20"/>
+    </filter>
+    <filter id="shadowSm" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <linearGradient id="cottonGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E3DFD6"/>
+      <stop offset="28%" stop-color="#F8F7F3"/>
+      <stop offset="55%" stop-color="#FFFFFF"/>
+      <stop offset="82%" stop-color="#EBE7DF"/>
+      <stop offset="100%" stop-color="#D4CFC5"/>
+    </linearGradient>
+    <pattern id="ribPattern" width="12" height="12" patternUnits="userSpaceOnUse">
+      <line x1="6" y1="0" x2="6" y2="12" stroke="#D5D0C5" stroke-width="2" opacity="0.48"/>
+      <line x1="2" y1="0" x2="2" y2="12" stroke="#FFFFFF" stroke-width="1.2" opacity="0.5"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="1000" fill="url(#studioBg)"/>
+
+  <!-- Ambient Floor Shadows -->
+  <ellipse cx="408" cy="766" rx="260" ry="38" fill="#181A18" opacity="0.11" filter="url(#shadowBlur)"/>
+
+  <!-- Back / Left Wristband -->
+  <g transform="translate(178 294) rotate(-6 120 220)">
+    <rect x="16" y="42" width="224" height="390" rx="44" fill="#1C1E1C" opacity="0.1" filter="url(#shadowSm)"/>
+    <!-- Hollow Top Opening -->
+    <ellipse cx="118" cy="54" rx="108" ry="34" fill="#CFCAC0"/>
+    <ellipse cx="118" cy="56" rx="90" ry="24" fill="#B5B0A6"/>
+    <!-- Body -->
+    <path d="M10 54 L10 400 C10 426 58 446 118 446 C178 446 226 426 226 400 L226 54 C226 78 178 96 118 96 C58 96 10 78 10 54 Z" fill="url(#cottonGrad)" stroke="#DCD7CD" stroke-width="1"/>
+    <!-- Ribbed Cotton Texture -->
+    <path d="M10 54 L10 400 C10 426 58 446 118 446 C178 446 226 426 226 400 L226 54 C226 78 178 96 118 96 C58 96 10 78 10 54 Z" fill="url(#ribPattern)"/>
+    <!-- Refined Deep Forest Green Woven Stripe -->
+    <path d="M10 218 C10 240 58 256 118 256 C178 256 226 240 226 218 L226 254 C226 276 178 292 118 292 C58 292 10 276 10 254 Z" fill="#143B29"/>
+    <!-- Thin Volt Pinstripe -->
+    <path d="M10 254 C10 276 58 292 118 292 C178 292 226 276 226 254 L226 261 C226 283 178 299 118 299 C58 299 10 283 10 261 Z" fill="#CFE83B" opacity="0.88"/>
+    <!-- Soft Terry Rim Highlight -->
+    <path d="M12 54 C12 78 58 96 118 96 C178 96 224 78 224 54" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.65"/>
+  </g>
+
+  <!-- Front / Right Wristband -->
+  <g transform="translate(382 326) rotate(7 120 220)">
+    <rect x="18" y="42" width="224" height="390" rx="44" fill="#1C1E1C" opacity="0.12" filter="url(#shadowSm)"/>
+    <!-- Hollow Top Opening -->
+    <ellipse cx="118" cy="54" rx="108" ry="34" fill="#CFCAC0"/>
+    <ellipse cx="118" cy="56" rx="90" ry="24" fill="#B5B0A6"/>
+    <!-- Body -->
+    <path d="M10 54 L10 400 C10 426 58 446 118 446 C178 446 226 426 226 400 L226 54 C226 78 178 96 118 96 C58 96 10 78 10 54 Z" fill="url(#cottonGrad)" stroke="#DCD7CD" stroke-width="1"/>
+    <!-- Ribbed Cotton Texture -->
+    <path d="M10 54 L10 400 C10 426 58 446 118 446 C178 446 226 426 226 400 L226 54 C226 78 178 96 118 96 C58 96 10 78 10 54 Z" fill="url(#ribPattern)"/>
+    <!-- Refined Deep Forest Green Woven Stripe -->
+    <path d="M10 218 C10 240 58 256 118 256 C178 256 226 240 226 218 L226 254 C226 276 178 292 118 292 C58 292 10 276 10 254 Z" fill="#143B29"/>
+    <!-- Thin Volt Pinstripe -->
+    <path d="M10 254 C10 276 58 292 118 292 C178 292 226 276 226 254 L226 261 C226 283 178 299 118 299 C58 299 10 283 10 261 Z" fill="#CFE83B" opacity="0.88"/>
+    <!-- Top Cuff Highlight -->
+    <path d="M12 54 C12 78 58 96 118 96 C178 96 224 78 224 54" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.65"/>
+    <!-- Subtle Bottom Shadow Band -->
+    <path d="M10 388 C10 414 58 434 118 434 C178 434 226 414 226 388 L226 400 C226 426 178 446 118 446 C58 446 10 426 10 400 Z" fill="#CBC5BA" opacity="0.65"/>
+  </g>
+</svg>

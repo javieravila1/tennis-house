@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <radialGradient id="studioBg" cx="46%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#FAF9F6"/>
+      <stop offset="56%" stop-color="#F3F1EC"/>
+      <stop offset="100%" stop-color="#E6E1D9"/>
+    </radialGradient>
+    <filter id="shadowBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <linearGradient id="greenCanvas" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E523A"/>
+      <stop offset="52%" stop-color="#143B29"/>
+      <stop offset="100%" stop-color="#0D281B"/>
+    </linearGradient>
+    <linearGradient id="sandPanel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EFE8DA"/>
+      <stop offset="100%" stop-color="#D8CEBC"/>
+    </linearGradient>
+    <linearGradient id="leatherCognac" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#9A5D33"/>
+      <stop offset="50%" stop-color="#B97647"/>
+      <stop offset="100%" stop-color="#8A5029"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="1000" fill="url(#studioBg)"/>
+
+  <!-- Soft Floor Shadow -->
+  <ellipse cx="408" cy="708" rx="315" ry="44" fill="#101A15" opacity="0.16" filter="url(#shadowBlur)"/>
+
+  <!-- Tour 6-Racket Duffle Bag -->
+  <g transform="translate(0 38)">
+    <!-- Rear Handle Arch -->
+    <path d="M268 386 C268 232 532 232 532 386" fill="none" stroke="#7A4421" stroke-width="18" stroke-linecap="round"/>
+
+    <!-- Side Endcap (Right Depth Perspective) -->
+    <path d="M622 396 C672 414 708 468 708 538 C708 606 672 648 618 656 Z" fill="#0B2217"/>
+    <!-- Left Endcap -->
+    <path d="M178 396 C128 414 92 468 92 538 C92 606 128 648 182 656 Z" fill="#103021"/>
+
+    <!-- Main Structured Body -->
+    <path d="M150 400 C252 362 548 362 650 400 C690 416 704 476 700 546 C696 616 668 652 622 658 L178 658 C132 652 104 616 100 546 C96 476 110 416 150 400 Z" fill="url(#greenCanvas)"/>
+
+    <!-- Sand Beige Top Center Thermal Compartment Trim -->
+    <path d="M172 398 C264 368 536 368 628 398 L612 454 C520 432 280 432 188 454 Z" fill="url(#sandPanel)"/>
+
+    <!-- Sand Beige Bottom Reinforced Base Band -->
+    <path d="M118 610 C220 622 580 622 682 610 C670 644 646 656 620 658 L180 658 C154 656 130 644 118 610 Z" fill="url(#sandPanel)"/>
+
+    <!-- Front Sculpted Racket Compartment Curve Seam -->
+    <path d="M142 466 C262 436 538 436 658 466" fill="none" stroke="#0C261A" stroke-width="4" opacity="0.6"/>
+    <path d="M168 552 C264 494 536 494 632 552" fill="none" stroke="#245C42" stroke-width="2.5" opacity="0.7"/>
+
+    <!-- Brass Main Zipper Line -->
+    <path d="M178 424 C272 398 528 398 622 424" fill="none" stroke="#C7A666" stroke-width="5" stroke-dasharray="6 3"/>
+    <!-- Brass Zipper Pulls -->
+    <rect x="386" y="401" width="14" height="26" rx="4" fill="#C7A666"/>
+    <rect x="404" y="401" width="14" height="26" rx="4" fill="#B59353"/>
+
+    <!-- Subtle Lighting Highlight on Green Body -->
+    <path d="M160 468 C258 446 410 444 480 458 L460 562 C360 550 230 552 146 574 Z" fill="#FFFFFF" opacity="0.06"/>
+
+    <!-- Front Handle Arch (Cognac Leather) -->
+    <path d="M276 472 C276 250 524 250 524 472" fill="none" stroke="url(#leatherCognac)" stroke-width="22" stroke-linecap="round"/>
+    <!-- Stitched Leather Grip Wrap at Top -->
+    <rect x="360" y="294" width="80" height="32" rx="12" fill="#8C4F28" stroke="#C88B5D" stroke-width="1.5"/>
+
+    <!-- Leather Handle Anchor Patches -->
+    <rect x="260" y="464" width="32" height="58" rx="6" fill="url(#leatherCognac)"/>
+    <rect x="508" y="464" width="32" height="58" rx="6" fill="url(#leatherCognac)"/>
+    <circle cx="276" cy="480" r="3.5" fill="#C7A666"/>
+    <circle cx="276" cy="508" r="3.5" fill="#C7A666"/>
+    <circle cx="524" cy="480" r="3.5" fill="#C7A666"/>
+    <circle cx="524" cy="508" r="3.5" fill="#C7A666"/>
+
+    <!-- Minimal Center Crest (Zero text) -->
+    <circle cx="400" cy="542" r="24" fill="#0E2A1D" stroke="#CFE83B" stroke-width="1.5" opacity="0.92"/>
+    <circle cx="400" cy="542" r="13" fill="none" stroke="#F8F7F4" stroke-width="1.6"/>
+    <path d="M391 534 C396 538 396 546 391 550 M409 534 C404 538 404 546 409 550" fill="none" stroke="#CFE83B" stroke-width="1.5" stroke-linecap="round"/>
+
+    <!-- Side Brass D-Ring Hardware -->
+    <circle cx="152" cy="442" r="9" fill="none" stroke="#C7A666" stroke-width="4.5"/>
+    <circle cx="648" cy="442" r="9" fill="none" stroke="#C7A666" stroke-width="4.5"/>
+  </g>
+</svg>

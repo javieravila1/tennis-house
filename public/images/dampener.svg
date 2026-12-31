@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <radialGradient id="studioBg" cx="45%" cy="40%" r="72%">
+      <stop offset="0%" stop-color="#FAF9F6"/>
+      <stop offset="56%" stop-color="#F3F1EC"/>
+      <stop offset="100%" stop-color="#E6E1D9"/>
+    </radialGradient>
+    <filter id="shadowBlur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="20"/>
+    </filter>
+    <filter id="shadowTight" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <radialGradient id="greenSilicone" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#28674A"/>
+      <stop offset="48%" stop-color="#143B29"/>
+      <stop offset="100%" stop-color="#0B2217"/>
+    </radialGradient>
+    <radialGradient id="claySilicone" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#E07D58"/>
+      <stop offset="50%" stop-color="#C85A32"/>
+      <stop offset="100%" stop-color="#923B1B"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="1000" fill="url(#studioBg)"/>
+
+  <!-- Subtle Studio Horizon Line -->
+  <line x1="0" y1="690" x2="800" y2="690" stroke="#DDD8CE" stroke-width="1" opacity="0.5"/>
+
+  <!-- Left Dampener (Deep Forest Green) -->
+  <g transform="translate(278 468)">
+    <!-- Soft Cast Shadow -->
+    <ellipse cx="44" cy="112" rx="126" ry="72" fill="#0F1C16" opacity="0.14" filter="url(#shadowBlur)"/>
+    <ellipse cx="22" cy="70" rx="110" ry="62" fill="#0F1C16" opacity="0.12" filter="url(#shadowTight)"/>
+    <!-- Side Thickness Extrusion -->
+    <path d="M-126 0 L-126 42 C-126 112 -70 168 0 168 C70 168 126 112 126 42 L126 0 Z" fill="#0C261A"/>
+    <!-- Recessed String Groove on Side -->
+    <path d="M-126 18 C-126 88 -70 144 0 144 C70 144 126 88 126 18 L126 28 C126 98 70 154 0 154 C-70 154 -126 98 -126 28 Z" fill="#07170F" opacity="0.7"/>
+    <!-- Top Matte Silicone Disc -->
+    <circle cx="0" cy="0" r="126" fill="url(#greenSilicone)"/>
+    <circle cx="0" cy="0" r="110" fill="none" stroke="#2D7051" stroke-width="2" opacity="0.55"/>
+    <!-- Inner Minimal Ball Arc Geometry -->
+    <path d="M-74 -58 C-28 -26 -28 26 -74 58" fill="none" stroke="#F8F7F4" stroke-width="6.5" stroke-linecap="round" opacity="0.92"/>
+    <path d="M74 -58 C28 -26 28 26 74 58" fill="none" stroke="#CFE83B" stroke-width="6.5" stroke-linecap="round" opacity="0.92"/>
+    <!-- Soft Specular Highlight -->
+    <ellipse cx="-44" cy="-54" rx="44" ry="20" transform="rotate(-24 -44 -54)" fill="#FFFFFF" opacity="0.12"/>
+  </g>
+
+  <!-- Right Dampener (Terracotta Clay) -->
+  <g transform="translate(526 574) scale(0.92)">
+    <!-- Soft Cast Shadow -->
+    <ellipse cx="42" cy="112" rx="126" ry="72" fill="#3D1A0D" opacity="0.15" filter="url(#shadowBlur)"/>
+    <ellipse cx="22" cy="68" rx="108" ry="60" fill="#3D1A0D" opacity="0.13" filter="url(#shadowTight)"/>
+    <!-- Side Thickness Extrusion -->
+    <path d="M-126 0 L-126 42 C-126 112 -70 168 0 168 C70 168 126 112 126 42 L126 0 Z" fill="#8A3619"/>
+    <!-- Recessed String Groove -->
+    <path d="M-126 18 C-126 88 -70 144 0 144 C70 144 126 88 126 18 L126 28 C126 98 70 154 0 154 C-70 154 -126 98 -126 28 Z" fill="#5D220E" opacity="0.7"/>
+    <!-- Top Matte Silicone Disc -->
+    <circle cx="0" cy="0" r="126" fill="url(#claySilicone)"/>
+    <circle cx="0" cy="0" r="110" fill="none" stroke="#E89371" stroke-width="2" opacity="0.5"/>
+    <!-- Inner Minimal Ball Arc Geometry -->
+    <path d="M-74 -58 C-28 -26 -28 26 -74 58" fill="none" stroke="#F8F7F4" stroke-width="6.5" stroke-linecap="round" opacity="0.92"/>
+    <path d="M74 -58 C28 -26 28 26 74 58" fill="none" stroke="#F8F7F4" stroke-width="6.5" stroke-linecap="round" opacity="0.55"/>
+    <!-- Soft Specular Highlight -->
+    <ellipse cx="-44" cy="-54" rx="44" ry="20" transform="rotate(-24 -44 -54)" fill="#FFFFFF" opacity="0.14"/>
+  </g>
+</svg>

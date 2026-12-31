@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme {
+  --color-chalk: #f8f7f4;
+  --color-surface: #ffffff;
+  --color-stone: #f1efea;
+  --color-studio: #f3f1ec;
+  --color-border: #e5e2dc;
+  --color-border-strong: #d5d1c8;
+  --color-court: #143b29;
+  --color-court-hover: #1c4f38;
+  --color-court-soft: #eaf0ec;
+  --color-clay: #c85a32;
+  --color-clay-soft: #f9ede8;
+  --color-volt: #cfe83b;
+  --color-ink: #121413;
+  --color-muted: #5a625e;
+  --color-subtle: #8a928e;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans:
+    "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont,
+    sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-chalk);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    outline-color: var(--color-court);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hairline tennis court background geometry */
+.court-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(20, 59, 41, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 59, 41, 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Hide scrollbars on horizontal category pill strips */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInBottom {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.22s ease-out both;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-drawer-right {
+  animation: slideInRight 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-drawer-bottom {
+  animation: slideInBottom 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (min-width: 640px) {
+  .animate-sheet-responsive {
+    animation: slideUp 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@media (max-width: 639px) {
+  .animate-sheet-responsive {
+    animation: slideInBottom 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+.pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}

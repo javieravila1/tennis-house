@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <radialGradient id="studioBg" cx="46%" cy="40%" r="72%">
+      <stop offset="0%" stop-color="#FAF9F6"/>
+      <stop offset="56%" stop-color="#F3F1EC"/>
+      <stop offset="100%" stop-color="#E6E1D9"/>
+    </radialGradient>
+    <filter id="shadowBlur" x="-30%" y="-20%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="20"/>
+    </filter>
+    <linearGradient id="canvasGrad" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#F2ECE2"/>
+      <stop offset="48%" stop-color="#ECE5D9"/>
+      <stop offset="100%" stop-color="#D9D0C1"/>
+    </linearGradient>
+    <pattern id="weave" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="none"/>
+      <line x1="0" y1="4" x2="8" y2="4" stroke="#CFC6B7" stroke-width="0.7" opacity="0.45"/>
+      <line x1="4" y1="0" x2="4" y2="8" stroke="#FFFFFF" stroke-width="0.7" opacity="0.4"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="1000" fill="url(#studioBg)"/>
+
+  <!-- Soft Drop Shadow -->
+  <g transform="translate(36 28) rotate(12 400 500)" opacity="0.14" filter="url(#shadowBlur)">
+    <path d="M235 310 C235 162 308 110 400 110 C492 110 565 162 565 310 C565 446 512 528 456 606 L448 878 C448 898 432 908 400 908 C368 908 352 898 352 878 L344 606 C288 528 235 446 235 310 Z" fill="#181A18"/>
+  </g>
+
+  <!-- Main Structured Canvas Cover Sleeve -->
+  <g transform="translate(-8 -10) rotate(12 400 500)">
+    <!-- Shoulder Strap Loop peeking on the left -->
+    <path d="M244 366 C188 474 202 644 342 746" fill="none" stroke="#143B29" stroke-width="20" stroke-linecap="round"/>
+    <path d="M244 366 C188 474 202 644 342 746" fill="none" stroke="#1E523A" stroke-width="12" stroke-linecap="round"/>
+    <!-- Metallic Strap Ring -->
+    <circle cx="242" cy="366" r="10" fill="none" stroke="#B7B2A8" stroke-width="5"/>
+
+    <!-- Canvas Silhouette -->
+    <path d="M235 310 C235 162 308 110 400 110 C492 110 565 162 565 310 C565 446 512 528 456 606 L448 878 C448 898 432 908 400 908 C368 908 352 898 352 878 L344 606 C288 528 235 446 235 310 Z" fill="url(#canvasGrad)" stroke="#143B29" stroke-width="12"/>
+    <path d="M235 310 C235 162 308 110 400 110 C492 110 565 162 565 310 C565 446 512 528 456 606 L448 878 C448 898 432 908 400 908 C368 908 352 898 352 878 L344 606 C288 528 235 446 235 310 Z" fill="url(#weave)"/>
+
+    <!-- Inner Padded Form Highlight -->
+    <path d="M266 308 C266 196 322 146 392 146 C348 206 322 296 332 456 C338 518 354 558 372 606 L372 868" fill="#FFFFFF" opacity="0.22"/>
+
+    <!-- Deep Forest Green Outer Piping Stitching -->
+    <path d="M250 310 C250 176 316 125 400 125 C484 125 550 176 550 310 C550 436 498 516 444 596 L436 870 C436 886 424 892 400 892 C376 892 364 886 364 870 L356 596 C302 516 250 436 250 310 Z" fill="none" stroke="#143B29" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.35"/>
+
+    <!-- Minimal Club Diagonal Accent Stripe -->
+    <path d="M241 372 L559 306 L561 344 L245 410 Z" fill="#143B29" opacity="0.94"/>
+    <path d="M245 410 L561 344 L560 353 L247 419 Z" fill="#CFE83B" opacity="0.88"/>
+
+    <!-- Subtle Leather Patch Emblem (Blank, zero text) -->
+    <rect x="372" y="458" width="56" height="36" rx="6" fill="#143B29"/>
+    <circle cx="400" cy="476" r="10" fill="none" stroke="#F8F7F4" stroke-width="1.6"/>
+    <path d="M393 470 C397 473 397 479 393 482 M407 470 C403 473 403 479 407 482" fill="none" stroke="#CFE83B" stroke-width="1.5" stroke-linecap="round"/>
+
+    <!-- Metallic Zipper along right upper edge -->
+    <path d="M442 122 C516 146 565 208 565 310 C565 358 557 402 542 440" fill="none" stroke="#A6A198" stroke-width="5" stroke-dasharray="4 3"/>
+    <!-- Zipper Pull -->
+    <g transform="translate(556 268) rotate(12)">
+      <rect x="-4" y="0" width="8" height="22" rx="3" fill="#B8B2A7" stroke="#858077" stroke-width="1"/>
+      <rect x="-3" y="20" width="6" height="18" rx="2" fill="#143B29"/>
+    </g>
+  </g>
+</svg>

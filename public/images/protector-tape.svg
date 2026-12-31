@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <radialGradient id="studioBg" cx="46%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#FAF9F6"/>
+      <stop offset="56%" stop-color="#F3F1EC"/>
+      <stop offset="100%" stop-color="#E7E2DA"/>
+    </radialGradient>
+    <filter id="shadowBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="20"/>
+    </filter>
+    <filter id="shadowSm" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <linearGradient id="tapeOuter" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#353937"/>
+      <stop offset="45%" stop-color="#1E201F"/>
+      <stop offset="100%" stop-color="#101211"/>
+    </linearGradient>
+    <linearGradient id="tapeSide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#111312"/>
+      <stop offset="35%" stop-color="#2B2F2D"/>
+      <stop offset="70%" stop-color="#181A19"/>
+      <stop offset="100%" stop-color="#0E100F"/>
+    </linearGradient>
+    <linearGradient id="coreGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E5DDD0"/>
+      <stop offset="100%" stop-color="#BFB5A4"/>
+    </linearGradient>
+    <linearGradient id="tailGrad" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#252927"/>
+      <stop offset="50%" stop-color="#151716"/>
+      <stop offset="100%" stop-color="#2F3331"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="1000" fill="url(#studioBg)"/>
+
+  <!-- Ambient Floor Shadow -->
+  <ellipse cx="425" cy="744" rx="260" ry="44" fill="#121413" opacity="0.14" filter="url(#shadowBlur)"/>
+
+  <!-- Elegant Unrolled Curved Tape Tail -->
+  <g>
+    <path d="M510 568 C578 620 658 632 690 676 C714 708 662 746 576 748 C480 750 404 714 330 718 L342 642 C416 638 492 674 584 672 C622 672 642 662 630 648 C606 626 538 614 484 590 Z" fill="#141615" opacity="0.08" filter="url(#shadowSm)" transform="translate(8 20)"/>
+    <!-- Back Inner Layer of Tail -->
+    <path d="M214 552 C192 634 150 698 118 730 C166 756 266 744 388 712 C486 686 588 674 672 686 L678 628 C590 614 488 626 382 652 C278 678 194 684 162 670 C192 640 232 586 248 536 Z" fill="url(#tailGrad)"/>
+    <!-- Top Highlight on Curve -->
+    <path d="M168 672 C214 684 286 674 382 652 C488 626 590 614 676 628" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Cut Edge of Tail -->
+    <path d="M672 686 L678 628" stroke="#3E4441" stroke-width="2"/>
+  </g>
+
+  <!-- Main Upright Roll of Head Guard Tape -->
+  <g transform="translate(388 456) rotate(-14)">
+    <!-- Back Depth Cylinder -->
+    <ellipse cx="38" cy="12" rx="188" ry="188" fill="#111312"/>
+    <path d="M0 -176 L38 -176 A188 188 0 0 1 38 200 L0 200 Z" fill="url(#tapeSide)"/>
+    <!-- Subtle Horizontal Layer Ridges -->
+    <path d="M192 -128 C206 -128 214 -128 224 -128" stroke="#3E4441" stroke-width="1" opacity="0.5"/>
+    <!-- Front Ring Face -->
+    <circle cx="0" cy="12" r="188" fill="url(#tapeOuter)"/>
+    <!-- Layered Tape Concentric Rings -->
+    <circle cx="0" cy="12" r="176" fill="none" stroke="#2D312F" stroke-width="2"/>
+    <circle cx="0" cy="12" r="164" fill="none" stroke="#151716" stroke-width="1.6"/>
+    <circle cx="0" cy="12" r="152" fill="none" stroke="#2B2F2D" stroke-width="1.6"/>
+    <circle cx="0" cy="12" r="140" fill="none" stroke="#141615" stroke-width="1.6"/>
+    <circle cx="0" cy="12" r="128" fill="none" stroke="#2E3230" stroke-width="1.5"/>
+    <circle cx="0" cy="12" r="118" fill="none" stroke="#111312" stroke-width="1.5"/>
+    <!-- Inner Kraft Cardboard Core -->
+    <circle cx="0" cy="12" r="108" fill="url(#coreGrad)"/>
+    <!-- Inner Hollow Shadow -->
+    <circle cx="0" cy="12" r="92" fill="url(#studioBg)"/>
+    <!-- Inner Cylinder Wall -->
+    <path d="M62 -56 A92 92 0 0 1 62 80 L94 64 A92 92 0 0 0 94 -40 Z" fill="#B2A897" opacity="0.65"/>
+    <!-- Top Subtle Specular Arc -->
+    <path d="M-126 -110 C-74 -158 -10 -174 52 -166" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

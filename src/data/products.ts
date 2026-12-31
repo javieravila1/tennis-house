@@ -1,0 +1,550 @@
+import type { Category, Product } from "../types/store";
+
+const img = (file: string) => `${import.meta.env.BASE_URL}images/${file}`;
+
+export const CATEGORIES: Category[] = [
+  { id: "todos", label: "Todos", shortLabel: "Todos" },
+  { id: "raquetas", label: "Raquetas", shortLabel: "Raquetas" },
+  { id: "grips", label: "Grips", shortLabel: "Grips" },
+  { id: "pelotas", label: "Pelotas", shortLabel: "Pelotas" },
+  {
+    id: "antivibradores",
+    label: "Antivibradores",
+    shortLabel: "Antivibradores",
+  },
+  { id: "protectores", label: "Protectores", shortLabel: "Protectores" },
+  { id: "munequeras", label: "Muñequeras", shortLabel: "Muñequeras" },
+  { id: "forros", label: "Forros", shortLabel: "Forros" },
+];
+
+export const PRODUCTS: Product[] = [
+  // RAQUETAS (2)
+  {
+    id: "racket-pro-98",
+    slug: "pro-tour-98-carbon",
+    name: "Pro Tour 98 Carbon",
+    category: "raquetas",
+    price: 215,
+    shortDesc: "Precisión de torneo · 305 g sin encordar",
+    description:
+      "Marco de grafito de alto módulo en acabado grafito mate y verde cancha. Diseñada para jugadores intermedios y avanzados que priorizan control quirúrgico, estabilidad en el impacto y sensación clásica.",
+    image: img("racket-pro.svg"),
+    badge: "Destacado",
+    inStock: true,
+    featured: true,
+    optionGroups: [
+      {
+        id: "grip",
+        name: "Talla de grip",
+        type: "pill",
+        choices: [
+          { id: "l2", label: 'L2 · 4 1/4"' },
+          { id: "l3", label: 'L3 · 4 3/8"' },
+        ],
+      },
+      {
+        id: "encordado",
+        name: "Servicio de encordado",
+        type: "pill",
+        choices: [
+          { id: "sin", label: "Sin encordar", priceDelta: 0 },
+          {
+            id: "multifilamento",
+            label: "Multifilamento Confort",
+            priceDelta: 18,
+          },
+          { id: "poliester", label: "Poliéster Control Pro", priceDelta: 22 },
+        ],
+      },
+    ],
+    specs: [
+      { label: "Cabeza", value: "98 in² (632 cm²)" },
+      { label: "Peso", value: "305 g sin encordar" },
+      { label: "Balance", value: "320 mm (HL)" },
+      { label: "Patrón", value: "16 × 19" },
+      { label: "Perfil", value: "21.5 mm constante" },
+      { label: "Material", value: "Carbono HM trenzado" },
+    ],
+    tags: ["torneo", "control", "carbono", "raqueta", "pro"],
+  },
+  {
+    id: "racket-clay-100",
+    slug: "clay-edition-100-spin",
+    name: "Clay Edition 100 Spin",
+    category: "raquetas",
+    price: 195,
+    shortDesc: "Efecto y maniobrabilidad · 290 g",
+    description:
+      "Edición en blanco marfil con acentos en arcilla terracota. Su perfil aerodinámico y patrón abierto facilitan la aceleración de la cabeza para generar topspin pesado y transiciones ágiles desde el fondo.",
+    image: img("racket-spin.jpg"),
+    badge: "Nuevo",
+    inStock: true,
+    featured: true,
+    optionGroups: [
+      {
+        id: "grip",
+        name: "Talla de grip",
+        type: "pill",
+        choices: [
+          { id: "l2", label: 'L2 · 4 1/4"' },
+          { id: "l3", label: 'L3 · 4 3/8"' },
+        ],
+      },
+      {
+        id: "encordado",
+        name: "Servicio de encordado",
+        type: "pill",
+        choices: [
+          { id: "sin", label: "Sin encordar", priceDelta: 0 },
+          {
+            id: "multifilamento",
+            label: "Multifilamento Confort",
+            priceDelta: 18,
+          },
+          { id: "poliester", label: "Poliéster Spin", priceDelta: 22 },
+        ],
+      },
+    ],
+    specs: [
+      { label: "Cabeza", value: "100 in² (645 cm²)" },
+      { label: "Peso", value: "290 g sin encordar" },
+      { label: "Balance", value: "325 mm" },
+      { label: "Patrón", value: "16 × 19 abierto" },
+      { label: "Perfil", value: "23 / 25 / 22 mm" },
+      { label: "Nivel", value: "Intermedio – Avanzado" },
+    ],
+    tags: ["spin", "arcilla", "efecto", "raqueta", "ligera"],
+  },
+
+  // GRIPS (3)
+  {
+    id: "overgrip-tactile-3",
+    slug: "overgrip-pro-tactile-pack-3",
+    name: "Overgrip Pro Tactile (Pack x3)",
+    category: "grips",
+    price: 9.5,
+    shortDesc: "Tacto pegajoso premium · 0.60 mm",
+    description:
+      "El clásico favorito de cancha en versión minimalista. Excelente adherencia desde el primer juego, grosor equilibrado para no perder los biseles del puño e incluye cinta de cierre limpia.",
+    image: img("grip-pack.svg"),
+    badge: "Más vendido",
+    inStock: true,
+    featured: true,
+    optionGroups: [
+      {
+        id: "color",
+        name: "Color",
+        type: "swatch",
+        choices: [
+          { id: "blanco", label: "Blanco Tiza", hex: "#F3F2EE" },
+          { id: "verde", label: "Verde Cancha", hex: "#143B29" },
+          { id: "negro", label: "Negro Carbón", hex: "#1E201F" },
+        ],
+      },
+    ],
+    specs: [
+      { label: "Presentación", value: "Pack de 3 unidades" },
+      { label: "Grosor", value: "0.60 mm" },
+      { label: "Acabado", value: "Tacky / Adherente" },
+      { label: "Longitud", value: "1.15 m por unidad" },
+    ],
+    tags: ["overgrip", "grip", "tacky", "adherencia", "blanco"],
+  },
+  {
+    id: "overgrip-dry-12",
+    slug: "overgrip-dry-absorb-pack-12",
+    name: "Overgrip Dry Absorb (Pack x12)",
+    category: "grips",
+    price: 29,
+    compareAtPrice: 36,
+    shortDesc: "Absorción total para clima húmedo",
+    description:
+      "Diseñado para partidos intensos y manos que sudan con facilidad. Su tejido micro-aterciopelado mantiene el control firme en cada saque y devolución. Pack ahorro para toda la temporada.",
+    image: img("grip-pack.svg"),
+    badge: "Ahorro",
+    inStock: true,
+    optionGroups: [
+      {
+        id: "color",
+        name: "Color",
+        type: "swatch",
+        choices: [
+          { id: "mix", label: "Mix Club (Blanco/Verde)", hex: "#385C4B" },
+          { id: "blanco", label: "Blanco Tiza", hex: "#F3F2EE" },
+          { id: "verde", label: "Verde Cancha", hex: "#143B29" },
+        ],
+      },
+    ],
+    specs: [
+      { label: "Presentación", value: "Pack de 12 unidades" },
+      { label: "Grosor", value: "0.55 mm" },
+      { label: "Acabado", value: "Seco / Alta absorción" },
+      { label: "Ideal para", value: "Calor y partidos largos" },
+    ],
+    tags: ["overgrip", "grip", "seco", "absorcion", "pack", "ahorro"],
+  },
+  {
+    id: "grip-base-leather",
+    slug: "grip-base-cuero-sintetico",
+    name: "Grip Base Cuero Sintético",
+    category: "grips",
+    price: 14,
+    shortDesc: "Definición precisa de biseles · 1.50 mm",
+    description:
+      "Grip de reemplazo con respaldo autoadhesivo y textura micro-perforada de tacto firme. Recupera la forma original de tu mango y mejora la sensibilidad de cambio de empuñadura.",
+    image: img("grip-base.jpg"),
+    inStock: true,
+    optionGroups: [
+      {
+        id: "color",
+        name: "Color",
+        type: "swatch",
+        choices: [
+          { id: "cognac", label: "Cognac", hex: "#A56A3F" },
+          { id: "negro", label: "Negro Mate", hex: "#1D1E1E" },
+        ],
+      },
+    ],
+    specs: [
+      { label: "Presentación", value: "1 unidad + cinta final" },
+      { label: "Grosor", value: "1.50 mm" },
+      { label: "Material", value: "PU tipo cuero perforado" },
+      { label: "Fijación", value: "Adhesivo de precisión" },
+    ],
+    tags: ["grip", "base", "reemplazo", "cuero", "cognac"],
+  },
+
+  // ANTIVIBRADORES (2)
+  {
+    id: "dampener-pro-round",
+    slug: "antivibrador-pro-damp-pack-2",
+    name: "Antivibrador Pro Damp (Pack x2)",
+    category: "antivibradores",
+    price: 7.5,
+    shortDesc: "Silicona suave · Sonido seco y limpio",
+    description:
+      "Elimina las vibraciones metálicas de alta frecuencia sin sacrificar el feedback natural de la cuerda. Ajuste firme entre las cuerdas centrales para evitar que se desprenda durante el juego.",
+    image: img("dampener.svg"),
+    badge: "Más vendido",
+    inStock: true,
+    featured: true,
+    optionGroups: [
+      {
+        id: "combinacion",
+        name: "Combinación",
+        type: "swatch",
+        choices: [
+          { id: "duo-club", label: "Verde & Arcilla", hex: "#143B29" },
+          { id: "negro", label: "Negro & Tiza", hex: "#1E201F" },
+          { id: "clay", label: "Dúo Arcilla", hex: "#C85A32" },
+        ],
+      },
+    ],
+    specs: [
+      { label: "Presentación", value: "2 unidades" },
+      { label: "Material", value: "Silicona elástica densa" },
+      { label: "Peso", value: "2.8 g por unidad" },
+      { label: "Cobertura", value: "2 cuerdas centrales" },
+    ],
+    tags: ["antivibrador", "vibraciones", "silicona", "dampener"],
+  },
+  {
+    id: "dampener-long-shock",
+    slug: "antivibrador-largo-anti-shock",
+    name: "Antivibrador Largo Anti-Shock",
+    category: "antivibradores",
+    price: 9,
+    shortDesc: "Máxima amortiguación en 6 cuerdas",
+    description:
+      "Barra antivibradora de perfil minimalista que abarca mayor superficie del encordado. Recomendada para jugadores que buscan máximo confort en codo y muñeca.",
+    image: img("dampener.svg"),
+    inStock: true,
+    optionGroups: [
+      {
+        id: "color",
+        name: "Color",
+        type: "swatch",
+        choices: [
+          { id: "verde", label: "Verde Cancha", hex: "#143B29" },
+          { id: "negro", label: "Negro Carbón", hex: "#1E201F" },
+        ],
+      },
+    ],
+    specs: [
+      { label: "Presentación", value: "1 unidad" },
+      { label: "Material", value: "Elastómero de absorción" },
+      { label: "Peso", value: "4.1 g" },
+      { label: "Cobertura", value: "6 cuerdas verticales" },
+    ],
+    tags: ["antivibrador", "codo", "confort", "largo"],
+  },
+
+  // PROTECTORES (2)
+  {
+    id: "protector-tape-5m",
+    slug: "cinta-protectora-marco-5m",
+    name: "Cinta Protectora de Marco 5m",
+    category: "protectores",
+    price: 12,
+    shortDesc: "Rollo para ~12 raquetas · Sin residuo",
+    description:
+      "Protege el bumper superior de tu raqueta contra raspones en arcilla y cancha dura. Polímero flexible ultra-ligero que no altera el balance de la cabeza y se retira sin dejar pegamento.",
+    image: img("protector-tape.svg"),
+    inStock: true,
+    optionGroups: [
+      {
+        id: "acabado",
+        name: "Acabado",
+        type: "pill",
+        choices: [
+          { id: "negro", label: "Negro Mate" },
+          { id: "transparente", label: "Transparente" },
+        ],
+      },
+    ],
+    specs: [
+      { label: "Longitud", value: "5 metros" },
+      { label: "Ancho", value: "25 mm" },
+      { label: "Rendimiento", value: "10 a 12 raquetas" },
+      { label: "Adhesivo", value: "Limpio, sin residuos" },
+    ],
+    tags: ["protector", "cinta", "marco", "bumper", "raqueta"],
+  },
+  {
+    id: "protector-strips-3",
+    slug: "tiras-protectoras-precortadas-x3",
+    name: "Tiras Protectoras Pre-Cortadas (x3)",
+    category: "protectores",
+    price: 8.5,
+    shortDesc: "Aplicación rápida · 3 tiras listas",
+    description:
+      "Formato práctico para llevar siempre en tu raquetero. Cada tira viene medida para cubrir el arco superior de aros de 98 a 105 in², con acabado mate discreto.",
+    image: img("protector-tape.svg"),
+    inStock: true,
+    optionGroups: [
+      {
+        id: "acabado",
+        name: "Color",
+        type: "swatch",
+        choices: [
+          { id: "negro", label: "Negro Mate", hex: "#1E201F" },
+          { id: "blanco", label: "Blanco Tiza", hex: "#F3F2EE" },
+        ],
+      },
+    ],
+    specs: [
+      { label: "Presentación", value: "3 tiras pre-cortadas" },
+      { label: "Largo por tira", value: "42 cm" },
+      { label: "Ancho", value: "24 mm" },
+      { label: "Compatibilidad", value: "Aros 98 – 105 in²" },
+    ],
+    tags: ["protector", "tiras", "precortadas", "marco"],
+  },
+
+  // PELOTAS (2)
+  {
+    id: "balls-can-championship",
+    slug: "tubo-pelotas-championship-x3",
+    name: "Tubo Pelotas Championship (x3)",
+    category: "pelotas",
+    price: 8,
+    shortDesc: "Presurizadas · Fieltro de lana natural",
+    description:
+      "Rebote consistente y trayectoria estable desde el primer set. Núcleo de caucho de alta retención de presión cubierto con fieltro tejido de alta visibilidad para todo tipo de partidos.",
+    image: img("balls-can.svg"),
+    badge: "Más vendido",
+    inStock: true,
+    featured: true,
+    optionGroups: [
+      {
+        id: "superficie",
+        name: "Superficie",
+        type: "pill",
+        choices: [
+          { id: "all-court", label: "All Court" },
+          { id: "clay", label: "Clay / Arcilla" },
+        ],
+      },
+    ],
+    specs: [
+      { label: "Presentación", value: "Tubo presurizado x3" },
+      { label: "Fieltro", value: "Lana tejida de alta densidad" },
+      { label: "Aprobación", value: "Estándar de torneo" },
+      { label: "Visibilidad", value: "Amarillo óptico" },
+    ],
+    tags: ["pelotas", "tubo", "championship", "all court", "clay"],
+  },
+  {
+    id: "balls-pack-4",
+    slug: "pack-torneo-4-tubos-12-pelotas",
+    name: "Pack Torneo 4 Tubos (12 Pelotas)",
+    category: "pelotas",
+    price: 28,
+    compareAtPrice: 32,
+    shortDesc: "Ideal para clases, clubes y dobles",
+    description:
+      "Cuatro tubos presurizados con el mismo rendimiento de competición a un precio preferencial. Pensado para sesiones de entrenamiento, torneos de fin de semana o jugadores frecuentes.",
+    image: img("balls-can.svg"),
+    badge: "Ahorro",
+    inStock: true,
+    optionGroups: [
+      {
+        id: "superficie",
+        name: "Superficie",
+        type: "pill",
+        choices: [
+          { id: "all-court", label: "All Court" },
+          { id: "clay", label: "Clay / Arcilla" },
+        ],
+      },
+    ],
+    specs: [
+      { label: "Presentación", value: "4 tubos (12 pelotas)" },
+      { label: "Fieltro", value: "Alta durabilidad" },
+      { label: "Ahorro", value: "$4 vs compra individual" },
+      { label: "Uso", value: "Entrenamiento & Partido" },
+    ],
+    tags: ["pelotas", "pack", "torneo", "doce", "ahorro"],
+  },
+
+  // MUÑEQUERAS (2)
+  {
+    id: "wristbands-double",
+    slug: "munequeras-dobles-algodon-club",
+    name: "Muñequeras Dobles Algodón Club (Par)",
+    category: "munequeras",
+    price: 13.5,
+    shortDesc: "Algodón orgánico acanalado · 12 cm",
+    description:
+      "Tejido de rizo denso de inspiración club clásico con franja sutil tejida en contraste. Absorben el sudor con suavidad y mantienen su elasticidad lavado tras lavado.",
+    image: img("wristbands.svg"),
+    badge: "Nuevo",
+    inStock: true,
+    featured: true,
+    optionGroups: [
+      {
+        id: "color",
+        name: "Color",
+        type: "swatch",
+        choices: [
+          { id: "blanco-verde", label: "Blanco / Verde", hex: "#F3F2EE" },
+          { id: "verde", label: "Verde Cancha", hex: "#143B29" },
+          { id: "arcilla", label: "Arcilla", hex: "#C85A32" },
+          { id: "negro", label: "Negro Carbón", hex: "#1E201F" },
+        ],
+      },
+    ],
+    specs: [
+      { label: "Presentación", value: "Par (2 muñequeras)" },
+      { label: "Largo", value: "12 cm (formato doble)" },
+      { label: "Composición", value: "82% algodón orgánico, 18% elastano" },
+      { label: "Cuidado", value: "Lavable en frío" },
+    ],
+    tags: ["munequeras", "algodon", "dobles", "sudor", "club"],
+  },
+  {
+    id: "wristbands-classic",
+    slug: "munequeras-clasicas-cortas",
+    name: "Muñequeras Clásicas Cortas (Par)",
+    category: "munequeras",
+    price: 10.5,
+    shortDesc: "Perfil compacto y ligero · 7.5 cm",
+    description:
+      "Versión estilizada para quienes prefieren ligereza en la muñeca sin renunciar a una secada rápida entre puntos. Ajuste cómodo y costuras suaves.",
+    image: img("wristbands.svg"),
+    inStock: true,
+    optionGroups: [
+      {
+        id: "color",
+        name: "Color",
+        type: "swatch",
+        choices: [
+          { id: "blanco-verde", label: "Blanco / Verde", hex: "#F3F2EE" },
+          { id: "verde", label: "Verde Cancha", hex: "#143B29" },
+          { id: "negro", label: "Negro Carbón", hex: "#1E201F" },
+        ],
+      },
+    ],
+    specs: [
+      { label: "Presentación", value: "Par (2 muñequeras)" },
+      { label: "Largo", value: "7.5 cm (formato corto)" },
+      { label: "Composición", value: "Algodón peinado & spandex" },
+      { label: "Talla", value: "Única unisex" },
+    ],
+    tags: ["munequeras", "cortas", "clasicas", "ligeras"],
+  },
+
+  // FORROS (2)
+  {
+    id: "cover-single-thermal",
+    slug: "forro-individual-termico-minimal",
+    name: "Forro Individual Térmico Minimal",
+    category: "forros",
+    price: 34,
+    shortDesc: "Lona estructurada · Interior térmico",
+    description:
+      "Funda para una raqueta confeccionada en lona gruesa tono marfil con ribete verde cancha. Su forro interior acolchado y térmico protege las cuerdas de cambios de temperatura y golpes diarios.",
+    image: img("racket-cover.svg"),
+    badge: "Destacado",
+    inStock: true,
+    featured: true,
+    optionGroups: [
+      {
+        id: "color",
+        name: "Color",
+        type: "swatch",
+        choices: [
+          { id: "marfil-verde", label: "Marfil / Verde", hex: "#EDE8DF" },
+          { id: "verde", label: "Verde Cancha", hex: "#143B29" },
+        ],
+      },
+    ],
+    specs: [
+      { label: "Capacidad", value: "1 raqueta (hasta 105 in²)" },
+      { label: "Interior", value: "Acolchado térmico protector" },
+      { label: "Exterior", value: "Lona repelente al agua" },
+      { label: "Correa", value: "Bandolera desmontable" },
+    ],
+    tags: ["forro", "funda", "termico", "individual", "raqueta"],
+  },
+  {
+    id: "cover-bag-6",
+    slug: "forro-raquetero-club-6",
+    name: "Forro Raquetero Club (6 Raquetas)",
+    category: "forros",
+    price: 89,
+    shortDesc: "Dos compartimentos + bolsillo calzado",
+    description:
+      "Bolso raquetero de estética club atemporal en verde bosque y arena. Incluye compartimento térmico para raquetas, bolsillo ventilado independiente para zapatillas y espacio para grips y pelotas.",
+    image: img("racket-bag.svg"),
+    badge: "Destacado",
+    inStock: true,
+    featured: true,
+    optionGroups: [
+      {
+        id: "color",
+        name: "Color",
+        type: "swatch",
+        choices: [
+          { id: "verde-arena", label: "Verde / Arena", hex: "#143B29" },
+          { id: "negro-arena", label: "Carbón / Arena", hex: "#232624" },
+        ],
+      },
+    ],
+    specs: [
+      { label: "Capacidad", value: "Hasta 6 raquetas" },
+      { label: "Compartimentos", value: "2 principales (1 térmico)" },
+      { label: "Extra", value: "Bolsillo ventilado calzado" },
+      { label: "Dimensiones", value: "75 × 28 × 32 cm" },
+    ],
+    tags: ["forro", "raquetero", "bolso", "club", "6 raquetas"],
+  },
+];
+
+export function getProductById(id: string): Product | undefined {
+  return PRODUCTS.find((p) => p.id === id);
+}
+
+export function getCategoryLabel(categoryId: string): string {
+  return CATEGORIES.find((c) => c.id === categoryId)?.label ?? categoryId;
+}
