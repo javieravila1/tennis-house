@@ -120,12 +120,12 @@ export function BioHero({
         <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Left Column: Arena Headline + Live Match Scoreboard + WhatsApp Trigger */}
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2.5 rounded-md border border-volt/35 bg-volt/10 px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.15em] text-volt">
-              <span className="relative flex h-2 w-2">
+            <div className="inline-flex items-center gap-2 rounded-md border border-volt/35 bg-volt/10 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-volt sm:gap-2.5 sm:text-[11px] sm:tracking-[0.15em]">
+              <span className="relative flex h-2 w-2 shrink-0">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-volt opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-volt" />
               </span>
-              <span>CANCHA CENTRAL · VENTA EXCLUSIVA POR WHATSAPP</span>
+              <span>Juan Carlos Amaya · Venta exclusiva por WhatsApp</span>
             </div>
 
             <h1 className="mt-4 font-display text-5xl font-black uppercase italic leading-[0.92] tracking-[-0.01em] text-white sm:text-6xl lg:text-[68px]">
