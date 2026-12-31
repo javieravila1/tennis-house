@@ -19,6 +19,8 @@ export interface OptionChoice {
   label: string;
   hex?: string;
   priceDelta?: number;
+  image?: string;
+  imageFit?: "cover" | "contain";
 }
 
 export interface OptionGroup {
@@ -43,6 +45,7 @@ export interface Product {
   shortDesc: string;
   description: string;
   image: string;
+  imageFit?: "cover" | "contain";
   badge?: string;
   inStock: boolean;
   featured?: boolean;

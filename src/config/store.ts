@@ -22,14 +22,14 @@ export const STORE_CONFIG: StoreConfig = {
   schedule: "Lun – Sáb · 9:00 a 19:00",
 
   currency: {
-    code: "USD",
+    code: "COP",
     symbol: "$",
-    locale: "en-US",
+    locale: "es-CO",
   },
 
   shipping: {
-    standardFee: 6,
-    freeThreshold: 60,
+    standardFee: 10000,
+    freeThreshold: 150000,
     estimatedDays: "24–48 h hábiles",
     pickupPoint: "Tennis House Showroom · Recepción del Club (sin costo)",
   },
@@ -44,10 +44,10 @@ export const STORE_CONFIG: StoreConfig = {
     },
     {
       code: "MATCHPOINT",
-      description: "$15 de descuento en compras desde $100",
+      description: "$20.000 de descuento en compras desde $180.000",
       type: "fixed",
-      value: 15,
-      minSubtotal: 100,
+      value: 20000,
+      minSubtotal: 180000,
     },
   ],
 

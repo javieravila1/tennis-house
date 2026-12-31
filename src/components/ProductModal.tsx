@@ -7,7 +7,7 @@ import {
   Share2,
   X,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { STORE_CONFIG } from "../config/store";
 import { getCategoryLabel } from "../data/products";
 import type { Product } from "../types/store";
@@ -44,11 +44,53 @@ export function ProductModal({
     Record<string, string>
   >({});
   const [quantity, setQuantity] = useState(1);
+  const [previewImage, setPreviewImage] = useState<{
+    src: string;
+    fit: "cover" | "contain";
+  } | null>(null);
+
+  const galleryImages = useMemo(() => {
+    if (!product) return [];
+    const items: Array<{
+      id: string;
+      label: string;
+      src: string;
+      fit: "cover" | "contain";
+    }> = [
+      {
+        id: "main",
+        label: "Vista principal",
+        src: product.image,
+        fit: product.imageFit ?? "cover",
+      },
+    ];
+    const seen = new Set<string>([product.image]);
+    for (const group of product.optionGroups) {
+      for (const choice of group.choices) {
+        if (choice.image && !seen.has(choice.image)) {
+          seen.add(choice.image);
+          items.push({
+            id: `${group.id}-${choice.id}`,
+            label: choice.label,
+            src: choice.image,
+            fit: choice.imageFit ?? product.imageFit ?? "cover",
+          });
+        }
+      }
+    }
+    return items;
+  }, [product]);
 
   useEffect(() => {
     if (product) {
       setSelectedOptions(getDefaultOptions(product));
       setQuantity(1);
+      setPreviewImage({
+        src: product.image,
+        fit: product.imageFit ?? "cover",
+      });
+    } else {
+      setPreviewImage(null);
     }
   }, [product]);
 
@@ -76,6 +118,12 @@ export function ProductModal({
     product,
     optionsLabel,
   );
+
+  const activeImage = previewImage ?? {
+    src: product.image,
+    fit: product.imageFit ?? "cover",
+  };
+  const isContain = activeImage.fit === "contain";
 
   const handleConfirmAdd = () => {
     onAddToCart(product, selectedOptions, quantity);
@@ -130,16 +178,56 @@ export function ProductModal({
         </div>
 
         {/* Image Column */}
-        <div className="relative max-h-[38vh] shrink-0 overflow-hidden bg-studio md:col-span-6 md:max-h-none">
+        <div
+          className={`relative max-h-[38vh] shrink-0 overflow-hidden md:col-span-6 md:max-h-none ${
+            isContain ? "bg-white" : "bg-studio"
+          }`}
+        >
           <img
-            src={product.image}
+            src={activeImage.src}
             alt={product.name}
-            className="h-full w-full object-cover md:aspect-[4/5]"
+            className={`h-full w-full md:aspect-[4/5] ${
+              isContain ? "object-contain p-5 pb-16 sm:pb-20" : "object-cover"
+            }`}
           />
           {product.badge && (
             <span className="absolute left-4 top-4 rounded-full border border-border bg-surface/95 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-ink backdrop-blur-xs">
               {product.badge}
             </span>
+          )}
+          {galleryImages.length > 1 && (
+            <div className="absolute bottom-3 left-3 right-3 flex items-center justify-center gap-2">
+              {galleryImages.map((imgItem) => {
+                const isActive = activeImage.src === imgItem.src;
+                return (
+                  <button
+                    key={imgItem.id}
+                    type="button"
+                    onClick={() =>
+                      setPreviewImage({ src: imgItem.src, fit: imgItem.fit })
+                    }
+                    title={imgItem.label}
+                    aria-label={imgItem.label}
+                    aria-pressed={isActive}
+                    className={`h-12 w-12 cursor-pointer overflow-hidden rounded-xl border bg-white transition-all ${
+                      isActive
+                        ? "border-court ring-2 ring-court/30"
+                        : "border-border/80 opacity-80 hover:opacity-100"
+                    }`}
+                  >
+                    <img
+                      src={imgItem.src}
+                      alt={imgItem.label}
+                      className={`h-full w-full ${
+                        imgItem.fit === "contain"
+                          ? "object-contain p-1"
+                          : "object-cover"
+                      }`}
+                    />
+                  </button>
+                );
+              })}
+            </div>
           )}
         </div>
 
@@ -206,12 +294,21 @@ export function ProductModal({
                               <button
                                 key={choice.id}
                                 type="button"
-                                onClick={() =>
+                                onClick={() => {
                                   setSelectedOptions((prev) => ({
                                     ...prev,
                                     [group.id]: choice.id,
-                                  }))
-                                }
+                                  }));
+                                  if (choice.image) {
+                                    setPreviewImage({
+                                      src: choice.image,
+                                      fit:
+                                        choice.imageFit ??
+                                        product.imageFit ??
+                                        "cover",
+                                    });
+                                  }
+                                }}
                                 title={choice.label}
                                 aria-label={choice.label}
                                 aria-pressed={active}
@@ -240,12 +337,21 @@ export function ProductModal({
                               <button
                                 key={choice.id}
                                 type="button"
-                                onClick={() =>
+                                onClick={() => {
                                   setSelectedOptions((prev) => ({
                                     ...prev,
                                     [group.id]: choice.id,
-                                  }))
-                                }
+                                  }));
+                                  if (choice.image) {
+                                    setPreviewImage({
+                                      src: choice.image,
+                                      fit:
+                                        choice.imageFit ??
+                                        product.imageFit ??
+                                        "cover",
+                                    });
+                                  }
+                                }}
                                 aria-pressed={active}
                                 className={`cursor-pointer rounded-full border px-3.5 py-2 text-xs font-medium transition-all ${
                                   active

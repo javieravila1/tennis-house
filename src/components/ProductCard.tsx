@@ -25,7 +25,10 @@ export function ProductCard({
   onDecrementDefault,
 }: ProductCardProps) {
   const swatchGroup = product.optionGroups.find((g) => g.type === "swatch");
-  const needsConfiguration = product.optionGroups.length > 1;
+  const needsConfiguration = product.optionGroups.some(
+    (g) => g.choices.length > 1,
+  );
+  const isContain = product.imageFit === "contain";
 
   const badgeStyles =
     product.badge === "Ahorro"
@@ -37,7 +40,11 @@ export function ProductCard({
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-all duration-300 hover:-translate-y-0.5 hover:border-border-strong hover:shadow-md">
       {/* Image Area */}
-      <div className="relative aspect-[4/5] w-full overflow-hidden bg-studio">
+      <div
+        className={`relative aspect-[4/5] w-full overflow-hidden ${
+          isContain ? "bg-white" : "bg-studio"
+        }`}
+      >
         <button
           type="button"
           onClick={() => onOpenDetail(product)}
@@ -48,7 +55,9 @@ export function ProductCard({
             src={product.image}
             alt={product.name}
             loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+            className={`h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.04] ${
+              isContain ? "object-contain p-3" : "object-cover"
+            }`}
           />
         </button>
 
@@ -99,7 +108,7 @@ export function ProductCard({
               className="flex items-center gap-1"
               aria-label={`Colores: ${swatchGroup.choices.map((c) => c.label).join(", ")}`}
             >
-              {swatchGroup.choices.slice(0, 4).map((choice) => (
+              {swatchGroup.choices.slice(0, 7).map((choice) => (
                 <span
                   key={choice.id}
                   title={choice.label}

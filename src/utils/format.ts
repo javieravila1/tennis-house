@@ -2,13 +2,37 @@ import { STORE_CONFIG } from "../config/store";
 import type { Product } from "../types/store";
 
 export function formatPrice(amount: number): string {
-  const { locale, symbol } = STORE_CONFIG.currency;
+  const { code, locale, symbol } = STORE_CONFIG.currency;
+  if (code === "COP") {
+    const formatted = Math.round(amount).toLocaleString(locale, {
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
+    });
+    return `${symbol}${formatted}`;
+  }
   const hasDecimals = Math.abs(amount % 1) > 0.001;
   const formatted = amount.toLocaleString(locale, {
     minimumFractionDigits: hasDecimals ? 2 : 0,
     maximumFractionDigits: 2,
   });
   return `${symbol}${formatted}`;
+}
+
+export function resolveProductImage(
+  product: Product,
+  selectedOptions: Record<string, string>,
+): { src: string; fit: "cover" | "contain" } {
+  for (const group of product.optionGroups) {
+    const selectedId = selectedOptions[group.id];
+    const choice = group.choices.find((c) => c.id === selectedId);
+    if (choice?.image) {
+      return {
+        src: choice.image,
+        fit: choice.imageFit ?? product.imageFit ?? "cover",
+      };
+    }
+  }
+  return { src: product.image, fit: product.imageFit ?? "cover" };
 }
 
 export function getDefaultOptions(product: Product): Record<string, string> {
