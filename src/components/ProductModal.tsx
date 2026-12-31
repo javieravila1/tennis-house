@@ -235,10 +235,10 @@ export function ProductModal({
           <button
             type="button"
             onClick={() => onToggleFavorite(product.id)}
-            className={`flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border-2 bg-white/95 shadow-sm transition-colors ${
+            className={`flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border-2 shadow-sm transition-colors ${
               isFavorite
                 ? "border-clay bg-clay text-white"
-                : "border-ink/15 text-ink hover:border-ink"
+                : "border-ink/15 bg-white/95 text-ink hover:border-ink"
             }`}
             aria-label={isFavorite ? "Quitar de guardados" : "Guardar"}
           >
