@@ -18,106 +18,30 @@ export const CATEGORIES: Category[] = [
 ];
 
 export const PRODUCTS: Product[] = [
-  // RAQUETAS (2)
+  // RAQUETAS (1 - Dato real)
   {
-    id: "racket-pro-98",
-    slug: "pro-tour-98-carbon",
-    name: "Pro Tour 98 Carbon",
+    id: "raqueta-salywee",
+    slug: "raqueta-salywee",
+    name: "Raqueta Salywee Verde",
     category: "raquetas",
-    price: 850000,
-    shortDesc: "Precisión de torneo · 305 g sin encordar",
+    price: 200000,
+    shortDesc: "Acabado verde metálico · Encordada lista para jugar",
     description:
-      "Marco de grafito de alto módulo en acabado grafito mate y verde cancha. Diseñada para jugadores intermedios y avanzados que priorizan control quirúrgico, estabilidad en el impacto y sensación clásica.",
-    image: img("racket-pro.svg"),
-    badge: "Destacado",
+      "Raqueta de tenis Salywee en acabado verde bosque metálico con grip blanco. Viene encordada y con antivibrador instalado, lista para salir directo a la cancha.",
+    image: img("raqueta-salywee-1.jpg"),
+    imageFit: "cover",
+    gallery: [img("raqueta-salywee-2.jpg")],
+    badge: "Disponible",
     inStock: true,
     featured: true,
-    optionGroups: [
-      {
-        id: "grip",
-        name: "Talla de grip",
-        type: "pill",
-        choices: [
-          { id: "l2", label: 'L2 · 4 1/4"' },
-          { id: "l3", label: 'L3 · 4 3/8"' },
-        ],
-      },
-      {
-        id: "encordado",
-        name: "Servicio de encordado",
-        type: "pill",
-        choices: [
-          { id: "sin", label: "Sin encordar", priceDelta: 0 },
-          {
-            id: "multifilamento",
-            label: "Multifilamento Confort",
-            priceDelta: 65000,
-          },
-          {
-            id: "poliester",
-            label: "Poliéster Control Pro",
-            priceDelta: 85000,
-          },
-        ],
-      },
-    ],
+    optionGroups: [],
     specs: [
-      { label: "Cabeza", value: "98 in² (632 cm²)" },
-      { label: "Peso", value: "305 g sin encordar" },
-      { label: "Balance", value: "320 mm (HL)" },
-      { label: "Patrón", value: "16 × 19" },
-      { label: "Perfil", value: "21.5 mm constante" },
-      { label: "Material", value: "Carbono HM trenzado" },
+      { label: "Marca", value: "SALYWEE" },
+      { label: "Acabado", value: "Verde metálico / Blanco" },
+      { label: "Encordado", value: "Incluido (lista para jugar)" },
+      { label: "Incluye", value: "Antivibrador instalado" },
     ],
-    tags: ["torneo", "control", "carbono", "raqueta", "pro"],
-  },
-  {
-    id: "racket-clay-100",
-    slug: "clay-edition-100-spin",
-    name: "Clay Edition 100 Spin",
-    category: "raquetas",
-    price: 780000,
-    shortDesc: "Efecto y maniobrabilidad · 290 g",
-    description:
-      "Edición en blanco marfil con acentos en arcilla terracota. Su perfil aerodinámico y patrón abierto facilitan la aceleración de la cabeza para generar topspin pesado y transiciones ágiles desde el fondo.",
-    image: img("racket-spin.jpg"),
-    badge: "Nuevo",
-    inStock: true,
-    featured: true,
-    optionGroups: [
-      {
-        id: "grip",
-        name: "Talla de grip",
-        type: "pill",
-        choices: [
-          { id: "l2", label: 'L2 · 4 1/4"' },
-          { id: "l3", label: 'L3 · 4 3/8"' },
-        ],
-      },
-      {
-        id: "encordado",
-        name: "Servicio de encordado",
-        type: "pill",
-        choices: [
-          { id: "sin", label: "Sin encordar", priceDelta: 0 },
-          {
-            id: "multifilamento",
-            label: "Multifilamento Confort",
-            priceDelta: 65000,
-          },
-          { id: "poliester", label: "Poliéster Spin", priceDelta: 85000 },
-        ],
-      },
-    ],
-    specs: [
-      { label: "Cabeza", value: "100 in² (645 cm²)" },
-      { label: "Peso", value: "290 g sin encordar" },
-      { label: "Balance", value: "325 mm" },
-      { label: "Patrón", value: "16 × 19 abierto" },
-      { label: "Perfil", value: "23 / 25 / 22 mm" },
-      { label: "Nivel", value: "Intermedio – Avanzado" },
-    ],
-    tags: ["spin", "arcilla", "efecto", "raqueta", "ligera"],
+    tags: ["raqueta", "salywee", "verde", "encordada", "tenis"],
   },
 
   // GRIPS (3 - Datos reales)

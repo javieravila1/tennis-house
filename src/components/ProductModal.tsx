@@ -67,6 +67,19 @@ export function ProductModal({
       },
     ];
     const seen = new Set<string>([product.image]);
+    if (product.gallery) {
+      product.gallery.forEach((src, idx) => {
+        if (src && !seen.has(src)) {
+          seen.add(src);
+          items.push({
+            id: `gallery-${idx}`,
+            label: `Foto ${idx + 2}`,
+            src,
+            fit: product.imageFit ?? "cover",
+          });
+        }
+      });
+    }
     for (const group of product.optionGroups) {
       for (const choice of group.choices) {
         if (choice.image && !seen.has(choice.image)) {

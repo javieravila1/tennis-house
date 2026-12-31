@@ -46,6 +46,7 @@ export interface Product {
   description: string;
   image: string;
   imageFit?: "cover" | "contain";
+  gallery?: string[];
   badge?: string;
   inStock: boolean;
   featured?: boolean;
