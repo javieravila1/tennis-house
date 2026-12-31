@@ -125,7 +125,7 @@ export function BioHero({
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-volt opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-volt" />
               </span>
-              <span>Juan Carlos Amaya · Venta exclusiva por WhatsApp</span>
+              <span>Venta exclusiva por WhatsApp</span>
             </div>
 
             <h1 className="mt-4 font-display text-5xl font-black uppercase italic leading-[0.92] tracking-[-0.01em] text-white sm:text-6xl lg:text-[68px]">
