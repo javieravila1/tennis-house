@@ -56,6 +56,8 @@ export function ProductModal({
       label: string;
       src: string;
       fit: "cover" | "contain";
+      groupId?: string;
+      choiceId?: string;
     }> = [
       {
         id: "main",
@@ -74,6 +76,8 @@ export function ProductModal({
             label: choice.label,
             src: choice.image,
             fit: choice.imageFit ?? product.imageFit ?? "cover",
+            groupId: group.id,
+            choiceId: choice.id,
           });
         }
       }
@@ -196,20 +200,26 @@ export function ProductModal({
             </span>
           )}
           {galleryImages.length > 1 && (
-            <div className="absolute bottom-3 left-3 right-3 flex items-center justify-center gap-2">
+            <div className="no-scrollbar absolute bottom-3 left-0 right-0 flex items-center justify-start gap-2 overflow-x-auto px-3 sm:justify-center">
               {galleryImages.map((imgItem) => {
                 const isActive = activeImage.src === imgItem.src;
                 return (
                   <button
                     key={imgItem.id}
                     type="button"
-                    onClick={() =>
-                      setPreviewImage({ src: imgItem.src, fit: imgItem.fit })
-                    }
+                    onClick={() => {
+                      setPreviewImage({ src: imgItem.src, fit: imgItem.fit });
+                      if (imgItem.groupId && imgItem.choiceId) {
+                        setSelectedOptions((prev) => ({
+                          ...prev,
+                          [imgItem.groupId!]: imgItem.choiceId!,
+                        }));
+                      }
+                    }}
                     title={imgItem.label}
                     aria-label={imgItem.label}
                     aria-pressed={isActive}
-                    className={`h-12 w-12 cursor-pointer overflow-hidden rounded-xl border bg-white transition-all ${
+                    className={`h-11 w-11 shrink-0 cursor-pointer overflow-hidden rounded-xl border bg-white transition-all sm:h-12 sm:w-12 ${
                       isActive
                         ? "border-court ring-2 ring-court/30"
                         : "border-border/80 opacity-80 hover:opacity-100"

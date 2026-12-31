@@ -163,9 +163,9 @@ export function CartDrawer({
     const inCartIds = new Set(cart.map((c) => c.productId));
     const priorityOrder = [
       "grip-wilson",
-      "grip-head",
+      "dampener-head",
+      "dampener-wilson",
       "grip-convencional",
-      "dampener-pro-round",
       "balls-can-championship",
     ];
     return priorityOrder
